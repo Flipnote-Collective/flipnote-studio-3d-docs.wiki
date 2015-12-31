@@ -22,7 +22,7 @@ Each section has its own header, these are 8 bytes long and follow the same stru
 |0     |4     |Magic           ||
 |4     |4     |Section length  |Unsigned LE int, doesn't include length of the header|
 
-##Format Documentation
+##Section Documentation
 
 Note that offsets are from the start of the section, so they include the 8-byte header. 
 
@@ -112,7 +112,7 @@ Offsets here are relative to the start of each frame's data.
 |    |{Sound Effect 3 length}     |Sound Effect 3 data ||
 |    |{Sound Effect 4 length}     |Sound Effect 4 data ||
 
-### Notes
+##Notes
 
 #### Flipnote Playback Speeds:
 |In-App Number | Frames / Seconds |
