@@ -4,7 +4,7 @@ Flipnote (.kwz), Comments (.kwc), and Folder Icons (!.ico) all have very similar
 
 ####Section usage
 
-|Magic|Use            |kwz|kwc|ico|
+|Magic|Description    |kwz|kwc|ico|
 |:----|:--------------|:-:|:-:|:-:|
 |KFH  |Flipnote Header| ✓ | ✓ |   |
 |KIC  |ICon header    |   |   | ✓ |
@@ -94,3 +94,49 @@ Offsets here are relative to the start of each frame's data.
 |22    |1              |Layer C 3D depth |Unsigned LE int|
 |23    |1              |Sound effect flags ||
 |24    |4              |Padding?|
+
+####KSN (SouNd) section
+
+|Offset|Length (Bytes) |Content            |Notes             |
+|:-----|:-----|:------------------|:-----------------|
+|0     |8     |Section header     |(See above)       |
+|8     |4     |Flipnote Speed when recorded | |
+|12    |4     |BGM data length    |Unsigned LE int|
+|16    |4     |Sound Effect 1(A) data length |Unsigned LE int|
+|20    |4     |Sound Effect 2(X) data length |Unsigned LE int|
+|24    |4     |Sound Effect 3(Y) data length |Unsigned LE int|
+|28    |4     |Sound Effect 4(UP) data length |Unsigned LE int|
+|32    |{BGM length}     |BGM data ||
+|    |{Sound Effect 1 length}     |Sound Effect 1 data ||
+|    |{Sound Effect 2 length}     |Sound Effect 2 data ||
+|    |{Sound Effect 3 length}     |Sound Effect 3 data ||
+|    |{Sound Effect 4 length}     |Sound Effect 4 data ||
+
+### Notes
+
+#### Flipnote Playback Speeds:
+|In-App Number | Frames / Seconds |
+|:-------------|:-----------------|
+| 0 | 1 / 5 |
+| 1 | 1 / 2 |
+| 2 | 1 / 1 |
+| 3 | 2 / 1 |
+| 4 | 4 / 1 |
+| 5 | 6 / 1 |
+| 6 | 8 / 1 |
+| 7 | 12 / 1 |
+| 8 | 20 / 1 |
+| 9 | 24 / 1 |
+| 10 | 30 / 1 |
+
+#### KMC pen and paper color palette:
+
+| Index | Name | HEX Value |
+|:------|:-----|:----------|
+| 0 | white | #ffffff |
+| 1 | black | #141414 |
+| 2 | red   | #ff1717 |
+| 3 | yellow| #ffe600 |
+| 4 | green | #008232 |
+| 5 | blue  | #06aeff |
+| 6 (paper only) | transparent ||
