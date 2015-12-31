@@ -6,7 +6,7 @@ Flipnote (.kwz), Comments (.kwc), and Folder Icons (!.ico) all have very similar
 
 |Magic|Description    |kwz|kwc|ico|
 |:----|:--------------|:-:|:-:|:-:|
-|KFH  |Flipnote Header| ✓ | ✓ |   |
+|KFH  |File Header| ✓ | ✓ |   |
 |KIC  |ICon header    |   |   | ✓ |
 |KTN  |ThumbNail      | ✓ |   |   |
 |KMC  |Memo Color(?)  | ✓ | ✓ | ✓ |
@@ -26,11 +26,7 @@ Each section has its own header, these are 8 bytes long and follow the same stru
 
 Note that offsets are from the start of the section, so they include the 8-byte header. 
 
-####KIC (Icon Header) section
-
-This section is always seen empty (with a section length of 0)
-
-####KFH (Flipnote Header) section
+####KFH (File Header) section
 
 |Offset|Length (Bytes) |Content            |Notes             |
 |:-----|:-----|:------------------|:-----------------|
@@ -51,9 +47,13 @@ This section is always seen empty (with a section length of 0)
 |176   |28    |Current Filename         | " |
 |204   |2     |Frame Count         | Unsigned LE int |
 |206   |2     |Thumbnail Frame Index        | Unsigned LE int (begins at 0) |
-|208   |2     |Various Flags       | Specified [here]()|
-|210   |1     |Flipnote Speed      | Speeds [here]()|
+|208   |2     |Various Flags       | TODO|
+|210   |1     |Flipnote Speed      | Speeds [here](#flipnote-playback-speeds)|
 |211   |1     |Unknown             | Has been 00 so far |
+
+####KIC (ICon header) section
+
+This section is always seen empty (with a section length of 0)
 
 ####KTN (ThumbNail) section
 
@@ -78,13 +78,13 @@ Offsets here are relative to the start of each frame's data.
 |Offset|Length (Bytes) |Content         |Notes             |
 |:-----|:--------------|:---------------|:-----------------|
 |0     |4 bits         |Unknown         |Always seen as F, E, 8, 9 or 7|
-|      |4 bits         |Paper color     ||
-|      |4 bits         |Layer A color 1 ||
-|      |4 bits         |Layer A color 2 ||
-|      |4 bits         |Layer B color 1 ||
-|      |4 bits         |Layer B color 3 ||
-|      |4 bits         |Layer C color 1 ||
-|      |4 bits         |Layer C color 3 ||
+|      |4 bits         |Paper color     |[Palette indices documented here](#kmc-pen-and-paper-color-palette)|
+|      |4 bits         |Layer A color 1 |"|
+|      |4 bits         |Layer A color 2 |"|
+|      |4 bits         |Layer B color 1 |"|
+|      |4 bits         |Layer B color 3 |"|
+|      |4 bits         |Layer C color 1 |"|
+|      |4 bits         |Layer C color 3 |"|
 |4     |2              |Frame's Layer A size in KMC section |Unsigned LE int|
 |6     |2              |Frame's Layer B size in KMC section |Unsigned LE int|
 |8     |2              |Frame's Layer C size in KMC section |Unsigned LE int|
@@ -100,7 +100,7 @@ Offsets here are relative to the start of each frame's data.
 |Offset|Length (Bytes) |Content            |Notes             |
 |:-----|:-----|:------------------|:-----------------|
 |0     |8     |Section header     |(See above)       |
-|8     |4     |Flipnote Speed when recorded | |
+|8     |4     |Flipnote Speed when recorded |Speeds [documented here](#flipnote-playback-speeds) |
 |12    |4     |BGM data length    |Unsigned LE int|
 |16    |4     |Sound Effect 1(A) data length |Unsigned LE int|
 |20    |4     |Sound Effect 2(X) data length |Unsigned LE int|
