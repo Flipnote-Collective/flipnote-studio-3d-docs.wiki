@@ -23,6 +23,8 @@
 
 #### Flipnote Thumbnail list
 
+Without coin counter display:
+
 ```html
 <body>
 ...
@@ -32,6 +34,25 @@
         <kwmemolistthumb src="example/thumbnail.jpg" href="example/flipnote.kwz" child="" lock="" memo_id="123456" hreftype="get_kwz" coinmenu_enable="off_all">
         <!-- Flipnote thumbnail will have the 'spin-off' and 'lock' badges -->
         <kwmemolistthumb src="example/thumbnail.jpg" href="example/flipnote.kwz" child="on" lock="on" memo_id="123456" hreftype="get_kwz" coinmenu_enable="off_all">
+        <!-- List button item (links to another page) -->
+        <!-- (Background image is 80 x 60 px) -->
+        <kwmemolistbutton href="example/next_page.html" src="button_bg_image.gif" text="Next" color="#FFFFFF">
+    </kwmemolist>
+...
+</body>
+```
+
+With coin display (untested)
+
+```html
+<body>
+...
+    <kwmemolist page_by_memo_id="">
+        <!-- Simple Flipnote thumbnail, tapping the image will play the Flipnote -->
+        <!-- memo_id is important, it is used for the 'Flipnote details' link -->
+        <kwmemolistthumb src="example/thumbnail.jpg" href="example/flipnote.kwz" child="" lock="" memo_id="123456" hreftype="get_kwz" coin="999">
+        <!-- Flipnote thumbnail will have the 'spin-off' and 'lock' badges -->
+        <kwmemolistthumb src="example/thumbnail.jpg" href="example/flipnote.kwz" child="on" lock="on" memo_id="123456" hreftype="get_kwz" coin"999">
         <!-- List button item (links to another page) -->
         <!-- (Background image is 80 x 60 px) -->
         <kwmemolistbutton href="example/next_page.html" src="button_bg_image.gif" text="Next" color="#FFFFFF">
