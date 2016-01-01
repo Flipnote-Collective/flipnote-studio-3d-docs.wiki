@@ -129,7 +129,7 @@ Offsets here are relative to the start of each frame's data.
 | 9 | 24 / 1 |
 | 10 | 30 / 1 |
 
-#### KMC pen and paper color palette:
+#### KMI pen and paper color palette:
 
 | Index | Name | HEX Value |
 |:------|:-----|:----------|
