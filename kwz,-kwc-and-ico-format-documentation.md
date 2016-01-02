@@ -34,7 +34,7 @@ Note that offsets are from the start of the section, so they include the 8-byte 
 |8     |4     |Unknown            |                  |
 |12    |4     |Creation timestamp | Unsigned LE int, seconds since midnight Jan 1st, 2000 |
 |16    |4     |Last Edit timestamp | " |
-|20    |4     |Unknown             |                    |
+|20    |4     |Unknown             | seems to be all-zero                   |
 |24    |10    |Root Author Flipnote Studio ID | HEX, null byte at the end |
 |34    |10    |Parent Author Flipnote Studio ID | " |
 |44    |10    |Current Author Flipnote Studio ID | " |
@@ -43,7 +43,6 @@ Note that offsets are from the start of the section, so they include the 8-byte 
 |98    |22    |Current Author Username | " |
 |120   |28    |Root Filename           | Encoding specified [here]() |
 |148   |28    |Parent Filename         | " |
-|148   |28    |Current Filename         | " |
 |176   |28    |Current Filename         | " |
 |204   |2     |Frame Count         | Unsigned LE int |
 |206   |2     |Thumbnail Frame Index        | Unsigned LE int (begins at 0) |
