@@ -38,7 +38,7 @@ Note that offsets are from the start of the section, so they include the 8-byte 
 |24    |10    |Original Creator Flipnote Studio ID | HEX, null byte at the end |
 |34    |10    |Source Creator Flipnote Studio ID | " |
 |44    |10    |Current Creator Flipnote Studio ID | " |
-|54    |22    |Root Creator Username | UTF-16 LE, null padded |
+|54    |22    |Original Creator Username | UTF-16 LE, null padded |
 |76    |22    |Source Creator Username | " |
 |98    |22    |Creator Username | " |
 |120   |28    |Original Filename           | Encoding specified [here]() |
