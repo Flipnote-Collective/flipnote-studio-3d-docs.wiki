@@ -26,11 +26,11 @@
 The keyboard can be toggled by an element with a special hreftype attribute. The syntax is like a function, with optional parameters:
 
 ```html
-hreftype="post_keyboard(max_chars, min_chars,CodeWord,Value)"
+hreftype="post_keyboard(max_chars,min_chars,CodeWord,Value)"
 ```
 * max_chars and min_chars are the maximum and minimum lengths allowed for the entered text
-* CodeWord is unknown, but it may be sent to the POST request
-* Value is the text already 'entered'
+* CodeWord's use is unknown, but it may be related to the POST request made when the "OK" button is tapped
+* Value is the text already 'entered' in the textbox
 
 Here is example using a kwbutton element to enter a Flipnote Studio DSi ID, as you can see, parameters can be left empty:
 ```html
