@@ -92,7 +92,7 @@ Offsets here are relative to the start of each frame's data.
 |21    |1              |Layer B 3D depth |Unsigned LE int|
 |22    |1              |Layer C 3D depth |Unsigned LE int|
 |23    |1              |Sound effect flags ||
-|24    |4              |Padding?|
+|24    |4              |Camera usage; 0x0000 if not used, 0x0700 if used|
 
 ####KSN (SouNd) section
 
