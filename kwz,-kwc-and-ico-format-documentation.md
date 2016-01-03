@@ -67,7 +67,8 @@ This section is always seen empty (with a section length of 0)
 |Offset|Length (Bytes) |Content            |Notes             |
 |:-----|:-----|:------------------|:-----------------|
 |0     |8     |Section header     |(See above)       |
-|8     |4     |Frame Data         |Encoding yet unknown |
+|8     |4     |Unknown value      | |
+|12    |      |Frame Data         | Format unknown, notes [here](#frame-data-notes) |
 
 ####KMI (Memo Info) section
 
