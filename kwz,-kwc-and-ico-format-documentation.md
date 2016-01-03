@@ -35,15 +35,15 @@ Note that offsets are from the start of the section, so they include the 8-byte 
 |12    |4     |Creation timestamp | Unsigned LE int, seconds since midnight Jan 1st, 2000 |
 |16    |4     |Last Edit timestamp | " |
 |20    |4     |Unknown             | seems to be all-zero                   |
-|24    |10    |Root Author Flipnote Studio ID | HEX, null byte at the end |
-|34    |10    |Parent Author Flipnote Studio ID | " |
-|44    |10    |Current Author Flipnote Studio ID | " |
-|54    |22    |Root Author Username | UTF-16 LE, null padded |
-|76    |22    |Parent Author Username | " |
-|98    |22    |Current Author Username | " |
-|120   |28    |Root Filename           | Encoding specified [here]() |
-|148   |28    |Parent Filename         | " |
-|176   |28    |Current Filename         | " |
+|24    |10    |Original Creator Flipnote Studio ID | HEX, null byte at the end |
+|34    |10    |Source Creator Flipnote Studio ID | " |
+|44    |10    |Current Creator Flipnote Studio ID | " |
+|54    |22    |Root Creator Username | UTF-16 LE, null padded |
+|76    |22    |Source Creator Username | " |
+|98    |22    |Creator Username | " |
+|120   |28    |Original Filename           | Encoding specified [here]() |
+|148   |28    |Source Filename         | " |
+|176   |28    |Filename         | " |
 |204   |2     |Frame Count         | Unsigned LE int |
 |206   |2     |Thumbnail Frame Index        | Unsigned LE int (begins at 0) |
 |208   |2     |Various Flags       | TODO|
