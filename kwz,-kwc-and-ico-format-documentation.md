@@ -139,3 +139,9 @@ Offsets here are relative to the start of each frame's data.
 | 4 | green | #008232 |
 | 5 | blue  | #06aeff |
 | 6 (paper only) | transparent ||
+
+#### Frame data notes:
+
+* 3DS bottom screen resolution is 320 x 240px, I'm presuming Flipnotes have the same dimensions.
+* The format seems to be change-based. If Layer A of frame 1 and Layer A of frame 2 are the same, Layer A of frame 2 is only 38 bytes long while Layer A of frame 1 will be much larger.
+* If any of the layers of the first frame are empty, they are 1200 bytes long.
