@@ -48,7 +48,7 @@ Note that offsets are from the start of the section, so they include the 8-byte 
 |206   |2     |Thumbnail Frame Index        | Unsigned LE int (begins at 0) |
 |208   |2     |Various Flags       | TODO|
 |210   |1     |Flipnote Speed      | Speeds [here](#flipnote-playback-speeds)|
-|211   |1     |Unknown             | Has been 00 so far |
+|211   |1     |Layer Visibility Flags             | TODO |
 
 ####KIC (ICon header) section
 
