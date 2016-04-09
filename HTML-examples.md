@@ -1,5 +1,8 @@
 ##Examples
 
+It should be noted that all of Flipnote Studio 3DS connections are done over SSL. 
+The information here does not mean that we were able to intercept data. What is documented here was acquired from a RAM dump.
+
 #### Meta Tags
 
 ```html
