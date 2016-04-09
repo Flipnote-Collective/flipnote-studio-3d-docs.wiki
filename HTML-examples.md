@@ -28,6 +28,8 @@ The keyboard can be toggled by an element with a special hreftype attribute. The
 ```html
 hreftype="post_keyboard(max_chars,min_chars,CodeWord,Value)"
 ```
+
+These are assumed uses:
 * max_chars and min_chars are the maximum and minimum lengths allowed for the entered text
 * CodeWord's use is unknown, but it may be related to the POST request made when the "OK" button is tapped
 * Value is the text already 'entered' in the textbox
