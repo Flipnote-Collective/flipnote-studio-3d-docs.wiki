@@ -41,19 +41,19 @@ Note that offsets are from the start of the section, so they include the 8-byte 
 |12    |4     |Creation timestamp | Unsigned LE int, seconds since midnight Jan 1st, 2000 |
 |16    |4     |Last Edit timestamp | " |
 |20    |4     |Unknown             | seems to be all-zero                   |
-|24    |10    |Original Creator Flipnote Studio ID | HEX, null byte at the end |
-|34    |10    |Source Creator Flipnote Studio ID | " |
+|24    |10    |Root Creator Flipnote Studio ID | HEX, null byte at the end |
+|34    |10    |Parent Creator Flipnote Studio ID | " |
 |44    |10    |Current Creator Flipnote Studio ID | " |
-|54    |22    |Original Creator Username | UTF-16 LE, null padded |
-|76    |22    |Source Creator Username | " |
-|98    |22    |Creator Username | " |
-|120   |28    |Original Filename           | Encoding specified [here]() |
-|148   |28    |Source Filename         | " |
-|176   |28    |Filename         | " |
+|54    |22    |Root Creator Username | UTF-16 LE, null padded |
+|76    |22    |Parent Creator Username | " |
+|98    |22    |Current Creator Username | " |
+|120   |28    |Root Filename           | Encoding specified [here]() |
+|148   |28    |Parent Filename         | " |
+|176   |28    |Current Filename        | " |
 |204   |2     |Frame Count         | Unsigned LE int |
 |206   |2     |Thumbnail Frame Index        | Unsigned LE int (begins at 0) |
-|208   |2     |Various Flags       | TODO|
-|210   |1     |Flipnote Speed      | Speeds [here](#flipnote-playback-speeds)|
+|208   |2     |Various Flags       | TODO |
+|210   |1     |Flipnote Speed      | Speeds [here](#flipnote-playback-speeds) |
 |211   |1     |Layer Visibility Flags             | TODO |
 
 ####KIC (ICon header) section
@@ -99,7 +99,7 @@ Offsets here are relative to the start of each frame's data.
 |21    |1              |Layer B 3D depth |Unsigned LE int|
 |22    |1              |Layer C 3D depth |Unsigned LE int|
 |23    |1              |Sound effect flags ||
-|24    |4              |Camera usage; 0x0000 if not used, 0x0700 if used|
+|24    |4              |Camera usage? Seems to be 0x0000 if not used, 0x0700 if used|
 
 ####KSN (SouNd) section
 
@@ -147,8 +147,62 @@ Offsets here are relative to the start of each frame's data.
 | 5 | blue  | #06aeff |
 | 6 (paper only) | transparent ||
 
+#### Filename encoding:
+##### Or as I like to call it, Nintendo's 5-bit madhouse encoding
+
+Flipnote Studio 3D's filenames may seem like random strings of letters and numbers, but they do actually contain some data about the Flipnote when decoded properly.
+
+First, one has to excuse the utter insanity of whichever Nintendo developer(s) designed and implemented this, because there is absolutely no comprehensible logic behind this. Whatsoever. I can only assume that they were high-as-a-kite on something hulkishly strong.
+
+The characters each represent five bits. This table can be used to convert them:
+
+| Character | bit value |
+|:----------|:----------|
+| c         | 00000     |
+| w         | 00001     |
+| m         | 00010     |
+| f         | 00011     |
+| j         | 00100     |
+| o         | 00101     |
+| r         | 00110     |
+| d         | 00111     |
+| v         | 01000     |
+| e         | 01001     |
+| g         | 01010     |
+| b         | 01011     |
+| a         | 01100     |
+| l         | 01101     |
+| k         | 01110     |
+| s         | 01111     |
+| n         | 10000     |
+| t         | 10001     |
+| h         | 10010     |
+| p         | 10011     |
+| y         | 10100     |
+| x         | 10101     |
+| q         | 10110     |
+| u         | 10111     |
+| i         | 11000     |
+| z         | 11001     |
+| 0         | 11010     |
+| 1         | 11011     |
+| 2         | 11100     |
+| 3         | 11101     |
+| 4         | 11110     |
+| 5         | 11111     |
+
+After the characters have been converted to the 5-bit value, the resulting data can be unpacked:
+
+|Offset|Length (Bytes) |Content            |
+|:-----|:--------------|:------------------|
+| 0    | 10            | Creator ID        |
+| 10   | 8             | Creation Timestamp (signed int?) |
+| 18   | 8             | Modified Timestamp (signed int?) |
+
+AMAZING.
+
 #### Frame data notes:
 
-* 3DS bottom screen resolution is 320 x 240px, however the Flipnote canvas is only 310 x 230 pixels 
+* 3DS bottom screen resolution is 320 x 240px, however the Flipnote canvas looks to be only 310 x 230 pixels 
 * The format seems to be change-based. If Layer A of frame 1 and Layer A of frame 2 are the same, Layer A of frame 2 is only 38 bytes long while Layer A of frame 1 will be much larger.
 * If any of the layers of the first frame are empty, they are 1200 bytes long.
