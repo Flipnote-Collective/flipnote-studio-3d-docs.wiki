@@ -203,6 +203,6 @@ AMAZING.
 
 #### Frame data notes:
 
-* 3DS bottom screen resolution is 320 x 240px, however the Flipnote canvas looks to be only 310 x 230 pixels 
+* 3DS bottom screen resolution is 320 x 240px 
 * The format seems to be change-based. If Layer A of frame 1 and Layer A of frame 2 are the same, Layer A of frame 2 is only 38 bytes long while Layer A of frame 1 will be much larger.
-* If any of the layers of the first frame are empty, they are 1200 bytes long.
+* If any of the layers of the first frame are empty, they are 1200 bytes long, 1200 / 240 = 5, suggesting 5 bytes per empty line. We can assume that these are read bit-by-bit to indicate chunk usage, just like in Flipnote Studio's PPM format. 5byte * 8bits = 40bits, so that would be a total of 40 possible 'chunks' for each line. 320pixels / 40chunks = 8pixels, so each chunk would represent an 8-pixels segment of the line, just like they do in the PPM format.
