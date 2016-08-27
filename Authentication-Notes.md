@@ -20,7 +20,7 @@ A POST request is sent with the following:
 | `Ugm-ID`            | User's Flipnote Studio ID in HEX |
 | `Ugm-ShopID`        | Blank, perhaps because the app wasn't released on the EU/US eShop? |
 | `Ugm-MAC`           | Console MAC address in HEX |
-| `Ugm-Region`        | Region ID, values [here](#region-id-values) |
+| `Ugm-Region`        | Region ID - [list of values](#region-id-values) |
 | `Ugm-Language`      | Language Code - [list of values] (#language-code-values) |
 | `Ugm-Country`       | Country Code - [list of values (on 3dbrew)](https://3dbrew.org/wiki/Country_Code_List) |
 | `Ugm-Time`          | Console time, format `YYYY/MM/DD hh:mm:ss` |
@@ -78,8 +78,8 @@ After the 3DS received our response, it sent a GET request to the same URL:
 |:--------------------|:-------------------|
 | `Ugm-SessionID`     | Same session ID as issued by the server |
 | `Ugm-ID`            | User's Flipnote Studio ID in HEX |
-| `Ugm-Region`        | Region ID, values [here](#region-id-values) |
-| `Ugm-Language`      | Language Code - [list of values] (#language-code-values) |
+| `Ugm-Region`        | Region ID - [list of values](#region-id-values) |
+| `Ugm-Language`      | Language Code - [list of values](#language-code-values) |
 | `Ugm-Country`       | Country Code - [list of values (on 3dbrew)](https://3dbrew.org/wiki/Country_Code_List) |
 | `Ugm-Version`       | `3-UsEu` = Latest EU version |
 
@@ -95,7 +95,7 @@ After the 3DS received our response, it sent a GET request to the same URL:
 
 ### Language Code Values
 
-These seem to be identical to the language codes used on the Wii, as documented [here](https://www.riiconnect24.net/documentation/news_channel.php)
+For now we're assuming these are the same as those used on the Wii, as documented [here](https://www.riiconnect24.net/documentation/news_channel.php#languagecode)
 
 | number | language |
 |:-------|:-------|
@@ -106,3 +106,5 @@ These seem to be identical to the language codes used on the Wii, as documented 
 | `4`    | Spanish |
 | `5`    | Italian |
 | `6`    | Dutch |
+
+If these are incorrect, the value might instead relate to the [config values referenced on 3dsbrew](https://3dbrew.org/wiki/Config_Savegame#Languages)
