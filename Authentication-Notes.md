@@ -21,8 +21,8 @@ A POST request is sent with the following:
 | `Ugm-ShopID`        | Blank, perhaps because the app wasn't released on the EU/US eShop? |
 | `Ugm-MAC`           | Console MAC address in HEX |
 | `Ugm-Region`        | Region ID, values [here](#region-id-values) |
-| `Ugm-Language`      | `1` = English, not sure about other values |
-| `Ugm-Country`       | Country ID, `110` = UK, not sure about other values |
+| `Ugm-Language`      | Language Code - [list of values] (#language-code-values) |
+| `Ugm-Country`       | Country Code - [list of values (on 3dbrew)](https://3dbrew.org/wiki/Country_Code_List) |
 | `Ugm-Time`          | Console time, format `YYYY/MM/DD hh:mm:ss` |
 
 The rest of the header (at least, I think it's the header, I can't really tell where it ends from the dump I'm looking at) is more or less the same as this:
@@ -79,29 +79,11 @@ After the 3DS received our response, it sent a GET request to the same URL:
 | `Ugm-SessionID`     | Same session ID as issued by the server |
 | `Ugm-ID`            | User's Flipnote Studio ID in HEX |
 | `Ugm-Region`        | Region ID, values [here](#region-id-values) |
-| `Ugm-Language`      | `1` = English, not sure about other values |
-| `Ugm-Country`       | Country ID, `110` = UK, not sure about other values |
+| `Ugm-Language`      | Language Code - [list of values] (#language-code-values) |
+| `Ugm-Country`       | Country Code - [list of values (on 3dbrew)](https://3dbrew.org/wiki/Country_Code_List) |
 | `Ugm-Version`       | `3-UsEu` = Latest EU version |
 
 ## Notes
-
-### Custom HTTP headers
-
-The app uses several custom HTTP headers, some of them haven't been seen in use yet, however they exist in the ROM:
-
-| Header              | Usage              |
-|:--------------------|:-------------------|
-| `Ugm-SessionID`     | Unique session ID, probably issued by the server |
-| `Ugm-Version`       | Flipnote Studio 3D version; latest JPN version is 1.3.1 |
-| `Ugm-ShopID`        | Unsure |
-| `Ugm-Time`          | Console time |
-| `Ugm-ChallengeBlob` | Auth challenge sent from the server? |
-| `Ugm-Token`         | NNID token |
-| `Ugm-Region`        | Region ID |
-| `Ugm-Language`      | Language ID |
-| `Ugm-Country`       | Country ID |
-| `Ugm-ID`            | User's Flipnote Studio ID |
-| `Ugm-MAC`           | Console MAC address |
 
 ### Region ID Values
 
@@ -110,3 +92,17 @@ The app uses several custom HTTP headers, some of them haven't been seen in use 
 | `0`    | Japan  |
 | `1`    | America|
 | `2`    | Europe |
+
+### Language Code Values
+
+These seem to be identical to the language codes used on the Wii, as documented [here](https://www.riiconnect24.net/documentation/news_channel.php)
+
+| number | language |
+|:-------|:-------|
+| `0`    | Japanese  |
+| `1`    | English |
+| `2`    | German |
+| `3`    | French |
+| `4`    | Spanish |
+| `5`    | Italian |
+| `6`    | Dutch |
