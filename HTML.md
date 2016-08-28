@@ -1,24 +1,101 @@
-It should be noted that all of Flipnote Studio 3DS connections are done over SSL, as such the information here does not mean that we were able to intercept data. What is documented is mostly educated guesswork from three RAM dumps, containing several full HTML pages, and a list of html elements found in the ROM's `code.bin`.
+NOTE: we only just got our own server running, so we haven't had much chance to work all of this out yet.
 
-## HTTP Headers
+More will be added very soon.
 
-The app uses several custom HTTP headers, we don't know what they all do though:
+## Meta tags
 
-| Header              | Usage              |
-|:--------------------|:-------------------|
-| `Ugm-SessionID`     | Random session ID, probably issued by the server. |
-| `Ugm-Version`       | Flipnote Studio 3D version; latest JPN version is 3.1 |
-| `Ugm-ShopID`        | Unsure |
-| `Ugm-Time`          | Console time |
-| `Ugm-ChallengeBlob` | Auth challenge sent from the server? |
-| `Ugm-Token`         | Auth token response? |
-| `Ugm-Region`        | Region ID |
-| `Ugm-Language`      | Two-letter language code |
-| `Ugm-Country`       | Two-letter country code |
-| `Ugm-ID`            | User's Flipnote Studio ID |
-| `Ugm-MAC`           | Console MAC address |
+All of these should be used within the ```<head></head>``` of your document.
 
-##Examples
+### Precache
+
+.kwpcf resource caches are used to reduce the number of HTTP requests by embedding all of the page's resources into one file. They are referenced like so, and more than one can be used if necessary:
+
+``` html
+<meta name="kwprecache" content="http://www.example.com/precache.kwpcf">
+```
+
+### Overwrite History
+
+Not 100% sure how this works exactly, more will be documented later
+
+``` html
+<meta name="kwhistory-stack" content="clear-stack">
+<meta name="kwhistory-overwrite" content="http://www.example.com/new/path/">
+```
+
+### Stylesheets
+
+CSS stylesheets are referenced in the usual manner:
+
+``` html
+<link rel="stylesheet" type="text/css" href="http://www.example.com/path/to/stylesheet.css">
+```
+
+## Top Screen Elements
+
+All of these should be inside the ```<fix></fix>``` tags in order to work.
+
+### kwheadwallpaper
+
+Displays an image referenced with the attribute `src`, the image should be 400 x 240 pix; the same resolution as the 3DS top screen. The value of the `z` attribute is the 3D depth of the image plane.
+
+``` html
+<kwheadwallpaper src="http://www.example.com/path/to/image.png" z="0">
+```
+
+### kwhead3dpicture
+
+Same as `kwheadwallpaper`, but displays a stereographic 3D image. Rather than `src`, use `left_src` to reference the left eye image and `right_src` for the right eye image.
+
+### kwheadtextbox
+
+`x` and `y` give the position of the textbox, relative to the top left corner of the screen. The position value indicates the centre point of the textbox, so be weary of that.
+
+Use `&ln;` for a newline.
+
+Also, it seems that these can be selected in CSS by adding a `class`.
+
+For example, this textbox will be in the centre of the screen and have white text:
+
+``` html
+<kwheadtextbox x="200" y="140" align="center" color="#FFFFFF" size="24" z="0" text="IM A TEXTBOX" valign="center">
+```
+
+### kwheadimage
+
+Further testing needed
+
+``` html
+<kwheadimage x="200" y="140" width="32" height="32" src="http://www.example.com/path/to/image.png" z="0">
+```
+
+## TODO
+
+### kwplayer
+
+### kwpreloadmemo
+
+### kwbutton
+
+### kwbuttonfixed
+
+### kwselector
+
+### kwselectorfixed
+
+### kwselectorpost
+
+### kwcheckboxpost
+
+### kwthumb
+
+### kwmenubar
+
+### kwcoinmenu
+
+Further testing needed
+
+## OLD Documentation
 
 #### Meta Tags
 
