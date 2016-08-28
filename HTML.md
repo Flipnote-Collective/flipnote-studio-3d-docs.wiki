@@ -6,7 +6,7 @@ More will be added very soon.
 
 All of these should be used within the ```<head></head>``` of your document.
 
-### Precache
+### Precache link
 
 .kwpcf resource caches are used to reduce the number of HTTP requests by embedding all of the page's resources into one file. They are referenced like so, and more than one can be used if necessary:
 
@@ -14,16 +14,30 @@ All of these should be used within the ```<head></head>``` of your document.
 <meta name="kwprecache" content="http://www.example.com/precache.kwpcf">
 ```
 
-### Overwrite History
+### History management
 
-Not 100% sure how this works exactly, more will be documented later
+FS3D maintains a history stack of visited pages, which can be managed using certain meta tags:
+
+#### Clear whole stack:
 
 ``` html
 <meta name="kwhistory-stack" content="clear-stack">
-<meta name="kwhistory-overwrite" content="http://www.example.com/new/path/">
+<meta name="kwhistory-overwrite" content="http://www.example.com/new/base/page/">
 ```
 
-### Stylesheets
+#### Don't add this page to the stack:
+
+```html
+<meta name="kwhistory-stack" content="no-stack"> 
+```
+
+#### Reset position:
+
+```html
+<meta name="kwhistory-stack" content="reset-pos"> 
+```
+
+### Stylesheet link
 
 CSS stylesheets are referenced in the usual manner:
 
@@ -66,7 +80,7 @@ For example, this textbox will be in the centre of the screen and have white tex
 Further testing needed
 
 ``` html
-<kwheadimage x="200" y="140" width="32" height="32" src="http://www.example.com/path/to/image.png" z="0">
+<kwheadimage x="200" y="140" src="http://www.example.com/path/to/image.png">
 ```
 
 ## TODO
@@ -118,23 +132,6 @@ Further testing needed
 </head>
 ```
 
-#### Keyboard
-
-The keyboard can be toggled by an element with a special hreftype attribute. The syntax is like a function, with optional parameters:
-
-```html
-hreftype="post_keyboard(max_chars,min_chars,CodeWord,Value)"
-```
-
-These are assumed uses:
-* max_chars and min_chars are the maximum and minimum lengths allowed for the entered text
-* CodeWord's use is unknown, but it may be related to the POST request made when the "OK" button is tapped
-* Value is the text already 'entered' in the textbox
-
-Here is example using a kwbutton element to enter a Flipnote Studio DSi ID, as you can see, parameters can be left empty:
-```html
-<kwbutton src="textbox_image.gif" width="286" height="24" href="link.html" text="" color="#000000" hreftype="post_keyboard(16,,CodeWord,)">
-```
 #### Flipnote Thumbnail list
 
 Without coin counter display:
@@ -184,6 +181,44 @@ In addition to this, you'll probably want a "Details" button inside ```<fix></fi
 ...
 </fix>
 ```
+
+## `href_type` usage
+
+### Post Flipnote
+
+Only seen as `post_kwz(UseLockWindow,CameraNg)`, which will allow the user to optionally lock their Flipnote, and also display a note if the camera was used
+
+### Post Comment
+
+`post_kwc($mode)`
+
+| `$mode`           | Usage |
+|:------------------|:------|
+| `simpleMode`      | default mode; only one colour can be used |
+| `ProModeQuoteOff` | allows multiple colours to be used |
+
+### Keyboard
+
+`post_keyboard($maxLength,$value,$mode,$unknown)`
+
+`$maxLength` is the maximum length, in characters, of the entered content.
+
+`$value` is the content already entered in the keyboard
+
+| `$mode`     | Usage |
+|:------------|:------|
+| `CodeWord`  | single line value |
+| `MultiLine` | multiple lines; can be used for comments, etc |
+
+`$unknown` has always been seen left empty so far
+
+### Coins
+
+(This needs to be tested)
+
+`post_coins($starCoins, $coins, $unknown)`
+
+`$starCoins` is the number of star coins available to the user, likewise, $coins is the number of regular coins available. There seems to be a third type, but `$unknown` has only been seen as 0 so far.
 
 ##Support:
 
