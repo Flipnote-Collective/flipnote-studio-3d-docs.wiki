@@ -2,48 +2,6 @@ NOTE: we only just got our own server running, so we haven't had much chance to 
 
 More will be added very soon.
 
-## Meta tags
-
-All of these should be used within the ```<head></head>``` of your document.
-
-### Precache link
-
-.kwpcf resource caches are used to reduce the number of HTTP requests by embedding all of the page's resources into one file. They are referenced like so, and more than one can be used if necessary:
-
-``` html
-<meta name="kwprecache" content="http://www.example.com/precache.kwpcf">
-```
-
-### History management
-
-FS3D maintains a history stack of visited pages, which can be managed using certain meta tags:
-
-#### Clear whole stack:
-
-``` html
-<meta name="kwhistory-stack" content="clear-stack">
-<meta name="kwhistory-overwrite" content="http://www.example.com/new/base/page/">
-```
-
-#### Don't add this page to the stack:
-
-```html
-<meta name="kwhistory-stack" content="no-stack"> 
-```
-
-#### Reset position:
-
-```html
-<meta name="kwhistory-stack" content="reset-pos"> 
-```
-
-### Stylesheet link
-
-CSS stylesheets are referenced in the usual manner:
-
-``` html
-<link rel="stylesheet" type="text/css" href="http://www.example.com/path/to/stylesheet.css">
-```
 
 ## Top Screen Elements
 
@@ -182,43 +140,6 @@ In addition to this, you'll probably want a "Details" button inside ```<fix></fi
 </fix>
 ```
 
-## `href_type` usage
-
-### Post Flipnote
-
-Only seen as `post_kwz(UseLockWindow,CameraNg)`, which will allow the user to optionally lock their Flipnote, and also display a note if the camera was used
-
-### Post Comment
-
-`post_kwc($mode)`
-
-| `$mode`           | Usage |
-|:------------------|:------|
-| `simpleMode`      | default mode; only one colour can be used |
-| `ProModeQuoteOff` | allows multiple colours to be used |
-
-### Keyboard
-
-`post_keyboard($maxLength,$value,$mode,$unknown)`
-
-`$maxLength` is the maximum length, in characters, of the entered content.
-
-`$value` is the content already entered in the keyboard
-
-| `$mode`     | Usage |
-|:------------|:------|
-| `CodeWord`  | single line value |
-| `MultiLine` | multiple lines; can be used for comments, etc |
-
-`$unknown` has always been seen left empty so far
-
-### Coins
-
-(This needs to be tested)
-
-`post_coins($starCoins, $coins, $unknown)`
-
-`$starCoins` is the number of star coins available to the user, likewise, $coins is the number of regular coins available. There seems to be a third type, but `$unknown` has only been seen as 0 so far.
 
 ##Support:
 
