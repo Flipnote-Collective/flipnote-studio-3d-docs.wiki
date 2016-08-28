@@ -1,73 +1,4 @@
-NOTE: we only just got our own server running, so we haven't had much chance to work all of this out yet.
-
-More will be added very soon.
-
-
-## Top Screen Elements
-
-All of these should be inside the ```<fix></fix>``` tags in order to work.
-
-### kwheadwallpaper
-
-Displays an image referenced with the attribute `src`, the image should be 400 x 240 pix; the same resolution as the 3DS top screen. The value of the `z` attribute is the 3D depth of the image plane.
-
-``` html
-<kwheadwallpaper src="http://www.example.com/path/to/image.png" z="0">
-```
-
-### kwhead3dpicture
-
-Same as `kwheadwallpaper`, but displays a stereographic 3D image. Rather than `src`, use `left_src` to reference the left eye image and `right_src` for the right eye image.
-
-### kwheadtextbox
-
-`x` and `y` give the position of the textbox, relative to the top left corner of the screen. The position value indicates the centre point of the textbox, so be weary of that.
-
-Use `&ln;` for a newline.
-
-Also, it seems that these can be selected in CSS by adding a `class`.
-
-For example, this textbox will be in the centre of the screen and have white text:
-
-``` html
-<kwheadtextbox x="200" y="140" align="center" color="#FFFFFF" size="24" z="0" text="IM A TEXTBOX" valign="center">
-```
-
-### kwheadimage
-
-Further testing needed
-
-``` html
-<kwheadimage x="200" y="140" src="http://www.example.com/path/to/image.png">
-```
-
-## TODO
-
-### kwplayer
-
-### kwpreloadmemo
-
-### kwbutton
-
-### kwbuttonfixed
-
-### kwselector
-
-### kwselectorfixed
-
-### kwselectorpost
-
-### kwcheckboxpost
-
-### kwthumb
-
-### kwmenubar
-
-### kwcoinmenu
-
-Further testing needed
-
-## OLD Documentation
+## Examples
 
 #### Meta Tags
 
@@ -139,10 +70,3 @@ In addition to this, you'll probably want a "Details" button inside ```<fix></fi
 ...
 </fix>
 ```
-
-
-##Support:
-
-Here is a dump of all the HTML tags found in the ROM, we can assume these are all the supported ones:
-
-`html head body meta link div fix table td tr h1 h2 h3 h4 h5 h6 span a img hr br kwmemolistthumb kwthumb kwbuttonfixed kwselectorfixed kwheadimage kwhead3dpicture kwmemolistthumbofficial kwmemolistbutton kwbutton kwpreloadmemo kwmemolistmenubar kwmenubar kwheadwallpaper kwplayer kwselector kwmemolist kwselectorpost kwcheckboxpost kwcoinmenu kwheadtextbox`
