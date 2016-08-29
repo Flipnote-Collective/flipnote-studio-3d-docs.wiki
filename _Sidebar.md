@@ -10,14 +10,14 @@
 
 ### Web client
 
-[HTML notes](https://github.com/Flipnote-Collective/flipnote-studio-3d-docs/wiki/HTML)
-
 [Meta tag usage](https://github.com/Flipnote-Collective/flipnote-studio-3d-docs/wiki/Meta-tag-usage)
 
 [Top Screen HTML](https://github.com/Flipnote-Collective/flipnote-studio-3d-docs/wiki/Top-Screen-HTML)
 
 [Bottom Screen HTML](https://github.com/Flipnote-Collective/flipnote-studio-3d-docs/wiki/Custom-Elements)
 
-[Authentication notes](https://github.com/Flipnote-Collective/flipnote-studio-3d-docs/wiki/Authentication-Notes)
+[Special Attribute Values](https://github.com/Flipnote-Collective/flipnote-studio-3d-docs/wiki/Special-attribute-values)
 
-[href_type values](https://github.com/Flipnote-Collective/flipnote-studio-3d-docs/wiki/href_type-values)
+[HTML notes](https://github.com/Flipnote-Collective/flipnote-studio-3d-docs/wiki/HTML)
+
+[Authentication notes](https://github.com/Flipnote-Collective/flipnote-studio-3d-docs/wiki/Authentication-Notes)
