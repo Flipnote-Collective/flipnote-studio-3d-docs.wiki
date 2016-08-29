@@ -12,6 +12,7 @@ Only seen as `post_kwz(UseLockWindow,CameraNg)`, which will allow the user to op
 |:------------------|:------|
 | `simpleMode`      | default mode; only one colour can be used |
 | `ProModeQuoteOff` | allows multiple colours to be used |
+| `ProModeQuoteOn`  |multiple colours and the option to import a frame from the flipnote shown on the top screen|
 
 ### Load/Display Flipnote
 
