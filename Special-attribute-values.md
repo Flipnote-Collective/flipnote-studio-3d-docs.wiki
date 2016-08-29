@@ -1,4 +1,4 @@
-## `href_type` attribute values
+## `hreftype` or `srctype` attribute values
 
 ### Post Flipnote
 
@@ -12,6 +12,16 @@ Only seen as `post_kwz(UseLockWindow,CameraNg)`, which will allow the user to op
 |:------------------|:------|
 | `simpleMode`      | default mode; only one colour can be used |
 | `ProModeQuoteOff` | allows multiple colours to be used |
+
+### Load/Display Flipnote
+
+When clicked, a link with hreftype `get_kwz` will load and play the Flipnote file referenced in `href`.
+
+An image with srctype `get_kwz` will display the Flipnote file referenced in `src` as an image. `width` and `height` can be used to determine size.
+
+### Load/Display Comment
+
+Same as Load/Display Flipnote, but with `get_kwc` instead.
 
 ### Keyboard
 
@@ -36,8 +46,8 @@ Only seen as `post_kwz(UseLockWindow,CameraNg)`, which will allow the user to op
 
 `$starCoins` is the number of star coins available to the user, likewise, $coins is the number of regular coins available. There seems to be a third type, but `$unknown` has only been seen as 0 so far.
 
-## Untested/unseen
+### Untested/unseen
 
 Several other contenders for href_type values have been spotted in the ROM / RAM:
 
-`get_kwz`, `get_kwc`, `post_value`, `post_search_ticket`, `post_balance`, `get_rivtoken`, `get_escape_no_stack`, `post_qr`, `qr_keyword`, `eshop`, `app` 
+`post_value`, `post_search_ticket`, `post_balance`, `get_rivtoken`, `get_escape_no_stack`, `post_qr`, `qr_keyword`, `eshop`, `app` 
