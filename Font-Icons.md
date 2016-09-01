@@ -1,5 +1,7 @@
 We have access to a number of system icons through special font characters through HTML unicode entities:
 
+
+
 ### Wii Controller Icons
 
 | Icon           | HTML entity   |
@@ -31,6 +33,30 @@ We have access to a number of system icons through special font characters throu
 | R button       | `&#15630739;` |
 | ZL button      | `&#15630740;` |
 | ZR button      | `&#15630741;` |
+
+### Wii System Icons
+
+| Icon           | HTML entity   |
+|:---------------|:--------------|
+| Hand pointing  | `&#15630744;` |
+| Hand closed    | `&#15630749;` |
+| Hand open      | `&#15630754;` |
+| Hand 1 pointing| `&#15630745;` |
+| Hand 1 closed  | `&#15630750;` |
+| Hand 1 open    | `&#15630755;` |
+| Hand 2 pointing| `&#15630746;` |
+| Hand 2 closed  | `&#15630751;` |
+| Hand 2 open    | `&#15630756;` |
+| Hand 3 pointing| `&#15630747;` |
+| Hand 3 closed  | `&#15630752;` |
+| Hand 3 open    | `&#15630757;` |
+| Hand 4 pointing| `&#15630748;` |
+| Hand 4 closed  | `&#15630753;` |
+| Hand 4 open    | `&#15630758;` |
+| Wii logo       | `&#15630759;` |
+| Superscript er | `&#15630760;` |
+| Superscript re | `&#15630761;` |
+| Superscript e  | `&#15630762;` |
 
 ### 3DS System Icons
 
