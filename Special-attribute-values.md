@@ -59,8 +59,22 @@ Same as Load/Display Flipnote, but with `get_kwc` instead.
 
 `$starCoins` is the number of star coins available to the user, likewise, $coins is the number of regular coins available. There seems to be a third type, but `$unknown` has only been seen as 0 so far.
 
-### Untested/unseen
+### Purchase ticket
+
+`post_search_ticket` can be used to send a POST request with a multipart form that contains details for making purchases within the app, such as the user's balance:
+
+| Form Value       | Usage |
+|:-----------------|:------|
+| `balance_string` | Balance as a string |
+| `balance`        | Balance as a number |
+| `ticketList`     | List of tickets (seemingly FGW tickets, not eshop ones?) |
+
+### Unstable
+
+`get_rivtoken` makes the app crash
+
+### Unknown
 
 Several other contenders for href_type values have been spotted in the ROM / RAM:
 
-`post_value`, `post_search_ticket`, `post_balance`, `get_rivtoken`, `get_escape_no_stack`, `post_qr`, `qr_keyword`, `eshop`, `app` 
+`post_value`, `get_escape_no_stack`, `post_qr`, `qr_keyword`, `eshop`, `app` 
