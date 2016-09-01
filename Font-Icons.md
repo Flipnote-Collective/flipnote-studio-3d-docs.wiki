@@ -1,6 +1,40 @@
 We have access to a number of system icons through special font characters through HTML unicode entities:
 
+### General Icons
 
+| Icon           | HTML entity   |
+|:---------------|:--------------|
+| Target         | `&#15630493;` |
+| Camera         | `&#15630494;` |
+| Space          | `&#15630742;` |
+| Newline        | `&#15630743;` |
+| Close          | `&#15630768;` |
+| Inverted close | `&#15630769;` |
+| Return         | `&#15630770;` |
+| Home           | `&#15630771;` |
+| Steps          | `&#15630772;` |
+| Play coins     | `&#15630773;` |
+| Film           | `&#15630774;` |
+
+### 3DS Controller Icons
+
+| Icon           | HTML entity   |
+|:---------------|:--------------|
+| A button       | `&#15630464;` |
+| B button       | `&#15630465;` |
+| X button       | `&#15630466;` |
+| Y button       | `&#15630467;` |
+| L button       | `&#15630468;` |
+| R button       | `&#15630469;` |
+| Dpad           | `&#15630470;` |
+| Circle pad     | `&#15630775;` |
+| Power button   | `&#15630776;` |
+| Dpad up        | `&#15630777;` |
+| Dpad down      | `&#15630778;` |
+| Dpad left      | `&#15630779;` |
+| Dpad right     | `&#15630780;` |
+| Dpad up+down   | `&#15630781;` |
+| Dpad left+right| `&#15630782;` |
 
 ### Wii Controller Icons
 
@@ -57,23 +91,3 @@ We have access to a number of system icons through special font characters throu
 | Superscript er | `&#15630760;` |
 | Superscript re | `&#15630761;` |
 | Superscript e  | `&#15630762;` |
-
-### 3DS System Icons
-
-| Icon           | HTML entity   |
-|:---------------|:--------------|
-| Close          | `&#15630768;` |
-| Inverted close | `&#15630769;` |
-| Return         | `&#15630770;` |
-| Home           | `&#15630771;` |
-| Steps          | `&#15630772;` |
-| Play coins     | `&#15630773;` |
-| Film           | `&#15630774;` |
-| Circle pad     | `&#15630775;` |
-| Power button   | `&#15630776;` |
-| Dpad up        | `&#15630777;` |
-| Dpad down      | `&#15630778;` |
-| Dpad left      | `&#15630779;` |
-| Dpad right     | `&#15630780;` |
-| Dpad up+down   | `&#15630781;` |
-| Dpad left+right| `&#15630782;` |
