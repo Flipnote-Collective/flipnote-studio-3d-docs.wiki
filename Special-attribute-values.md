@@ -26,18 +26,18 @@ Same as Load/Display Flipnote, but with `get_kwc` instead.
 
 ### Keyboard
 
-`post_keyboard($maxLength,$value,$mode,$unknown)`
+`post_keyboard($maxLength,$placeholder,$mode,$value)`
 
 `$maxLength` is the maximum length, in characters, of the entered content.
 
-`$value` is the content already entered in the keyboard
+`$placeholder` gives the user a hint about what they need to enter.
+
+`$value` is the text already entered in the keyboard. This can be left empty.
 
 | `$mode`     | Usage |
 |:------------|:------|
 | `CodeWord`  | single line value |
 | `MultiLine` | multiple lines; can be used for comments, etc |
-
-`$unknown` has always been seen left empty so far
 
 ### Coins
 
