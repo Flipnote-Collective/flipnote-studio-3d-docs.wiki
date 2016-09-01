@@ -1,3 +1,15 @@
+## `text_sound`, `item_sound` or `menu_sound` attribute values
+
+| Value           | Sound Effect |
+|:----------------|:-------------|
+| `kimochi_cool`  | Something like a lasergun |
+| `kimochi_fun`   | Like the start of a festival? |
+| `kimochi_cute`  | Light twinkle |
+| `frog`          | Frog ribbit |
+| `coin`          | Mario coin sound |
+| `star`          | Mario star coin sound |
+| `ok`            ||
+
 ## `hreftype` or `srctype` attribute values
 
 ### Post Flipnote
