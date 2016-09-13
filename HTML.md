@@ -42,7 +42,7 @@ Without coin counter display:
 </body>
 ```
 
-With coin display (untested)
+With coin display
 
 ```html
 <body>
