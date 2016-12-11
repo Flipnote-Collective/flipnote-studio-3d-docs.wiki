@@ -2,8 +2,6 @@
 
 Flipnote (.kwz), Comments (.kwc), and Folder Icons (!.ico) all have very similar file structure. 
 
-
-
 This documentation covers all of the section types found in these files, as many are shared between these formats. 
 
 Each of these formats end in a 256-byte long RSA-2048 checksum presumably over the whole file.
@@ -148,50 +146,10 @@ Offsets here are relative to the start of each frame's data.
 | 6 (paper only) | transparent ||
 
 #### Filename encoding:
-##### Or as I like to call it, Nintendo's 5-bit madhouse encoding
 
-Flipnote Studio 3D's filenames may seem like random strings of letters and numbers, but they do actually contain some data about the Flipnote when decoded properly.
+KWZ and KWC filenames are base32-encoded using a custom character sequence of `cwmfjordvegbalksnthpyxquiz012345`
 
-First, one has to excuse the utter insanity of whichever Nintendo developer(s) designed and implemented this, because there is absolutely no comprehensible logic behind this. Whatsoever. I can only assume that they were high-as-a-kite on something hulkishly strong.
-
-The characters each represent five bits. This table can be used to convert them:
-
-| Character | bit value |
-|:----------|:----------|
-| c         | 00000     |
-| w         | 00001     |
-| m         | 00010     |
-| f         | 00011     |
-| j         | 00100     |
-| o         | 00101     |
-| r         | 00110     |
-| d         | 00111     |
-| v         | 01000     |
-| e         | 01001     |
-| g         | 01010     |
-| b         | 01011     |
-| a         | 01100     |
-| l         | 01101     |
-| k         | 01110     |
-| s         | 01111     |
-| n         | 10000     |
-| t         | 10001     |
-| h         | 10010     |
-| p         | 10011     |
-| y         | 10100     |
-| x         | 10101     |
-| q         | 10110     |
-| u         | 10111     |
-| i         | 11000     |
-| z         | 11001     |
-| 0         | 11010     |
-| 1         | 11011     |
-| 2         | 11100     |
-| 3         | 11101     |
-| 4         | 11110     |
-| 5         | 11111     |
-
-After the characters have been converted to the 5-bit value, the resulting data can be unpacked:
+After the filename has been decoded the resulting data can be unpacked to get:
 
 |Offset|Length (Bytes) |Content            |
 |:-----|:--------------|:------------------|
@@ -199,10 +157,7 @@ After the characters have been converted to the 5-bit value, the resulting data 
 | 10   | 8             | Creation Timestamp (signed int?) |
 | 18   | 8             | Modified Timestamp (signed int?) |
 
-AMAZING.
-
 #### Frame data notes:
 
 * 3DS bottom screen resolution is 320 x 240px 
 * The format seems to be change-based. If Layer A of frame 1 and Layer A of frame 2 are the same, Layer A of frame 2 is only 38 bytes long while Layer A of frame 1 will be much larger.
-* If any of the layers of the first frame are empty, they are 1200 bytes long, 1200 / 240 = 5, suggesting 5 bytes per empty line. We can assume that these are read bit-by-bit to indicate chunk usage, just like in Flipnote Studio's PPM format. 5byte * 8bits = 40bits, so that would be a total of 40 possible 'chunks' for each line. 320pixels / 40chunks = 8pixels, so each chunk would represent an 8-pixels segment of the line, just like they do in the PPM format.
