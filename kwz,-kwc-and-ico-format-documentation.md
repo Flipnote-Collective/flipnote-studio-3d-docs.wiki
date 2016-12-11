@@ -1,4 +1,4 @@
-##Overview
+#Overview
 
 Flipnote (.kwz), Comments (.kwc), and Folder Icons (!.ico) all have very similar file structure. 
 
@@ -6,7 +6,7 @@ This documentation covers all of the section types found in these files, as many
 
 Each of these formats end in a 256-byte long RSA-2048 checksum presumably over the whole file.
 
-####Section usage
+##Section usage
 
 |Magic|Description    |kwz|kwc|ico|
 |:----|:--------------|:-:|:-:|:-:|
@@ -17,7 +17,7 @@ Each of these formats end in a 256-byte long RSA-2048 checksum presumably over t
 |KMI  |Memo Info      | ✓ | ✓ | ✓ |
 |KSN  |SouNd          | ✓ |   |   |
 
-####Section Headers
+##Section Headers
 
 Each section has its own header, these are 8 bytes long and follow the same structure:
 
@@ -30,7 +30,7 @@ Each section has its own header, these are 8 bytes long and follow the same stru
 
 Note that offsets are from the start of the section, so they include the 8-byte header. 
 
-####KFH (File Header) section
+###KFH (File Header) section
 
 |Offset|Length (Bytes) |Content            |Notes             |
 |:-----|:-----|:------------------|:-----------------|
@@ -54,11 +54,11 @@ Note that offsets are from the start of the section, so they include the 8-byte 
 |210   |1     |Flipnote Speed      | Speeds [here](#flipnote-playback-speeds) |
 |211   |1     |Layer Visibility Flags             | TODO |
 
-####KIC (ICon header) section
+###KIC (ICon header) section
 
 This section is always seen empty (with a section length of 0)
 
-####KTN (ThumbNail) section
+###KTN (ThumbNail) section
 
 |Offset|Length (Bytes) |Content            |Notes             |
 |:-----|:-----|:------------------|:-----------------|
@@ -66,15 +66,21 @@ This section is always seen empty (with a section length of 0)
 |8     |4     |Unknown            |                  |
 |12    |4     |JPG image data     |80px x 64px, there is a black border at the bottom |
 
-####KMC (Memo Color) section
+###KMC (Memo Color) section
 
 |Offset|Length (Bytes) |Content            |Notes             |
 |:-----|:-----|:------------------|:-----------------|
 |0     |8     |Section header     |(See above)       |
 |8     |4     |Unknown value      | |
-|12    |      |Frame Data         | Format unknown, notes [here](#frame-data-notes) |
+|12    |      |Frame Data         | Format unknown, notes below |
 
-####KMI (Memo Info) section
+#### Frame data notes:
+
+* 3DS bottom screen resolution is 320 x 240px.
+* Thanks to RAM-editing work by [shutterbug2000](https://github.com/shutterbug2000) we've discovered that "full" frames are divided into 1200 8x8 pixel "blocks". Each of these blocks is represented by *at least* one byte. If the block only uses one byte, then the value refers to a hard-coded pattern (for example, `0x00` = solid white, `0x10` = solid black TODO: get a map of all of these). However, if the block does not match one of these hard-coded patterns, then the raw data is used instead, and the block's data is longer than one byte. We have no idea how to read this raw data yet.
+* Any frames that follow the first frame can alternatively be change-based. We don't know how this works yet either.
+
+###KMI (Memo Info) section
 
 This section contains 28 bytes of data for each frame.
 Offsets here are relative to the start of each frame's data.
@@ -99,7 +105,7 @@ Offsets here are relative to the start of each frame's data.
 |23    |1              |Sound effect flags ||
 |24    |4              |Camera usage? Seems to be 0x0000 if not used, 0x0700 if used|
 
-####KSN (SouNd) section
+###KSN (SouNd) section
 
 |Offset|Length (Bytes) |Content            |Notes             |
 |:-----|:-----|:------------------|:-----------------|
@@ -133,7 +139,7 @@ Offsets here are relative to the start of each frame's data.
 | 9 | 24 / 1 |
 | 10 | 30 / 1 |
 
-#### KMI pen and paper color palette:
+### KMI pen and paper color palette:
 
 | Index | Name | HEX Value |
 |:------|:-----|:----------|
@@ -145,7 +151,7 @@ Offsets here are relative to the start of each frame's data.
 | 5 | blue  | #06aeff |
 | 6 (paper only) | transparent ||
 
-#### Filename encoding:
+### Filename encoding:
 
 KWZ and KWC filenames are base32-encoded using a custom character sequence of `cwmfjordvegbalksnthpyxquiz012345`
 
@@ -156,8 +162,3 @@ After the filename has been decoded the resulting data can be unpacked to get:
 | 0    | 10            | Creator ID        |
 | 10   | 8             | Creation Timestamp (signed int?) |
 | 18   | 8             | Modified Timestamp (signed int?) |
-
-#### Frame data notes:
-
-* 3DS bottom screen resolution is 320 x 240px 
-* The format seems to be change-based. If Layer A of frame 1 and Layer A of frame 2 are the same, Layer A of frame 2 is only 38 bytes long while Layer A of frame 1 will be much larger.
