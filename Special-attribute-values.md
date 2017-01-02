@@ -53,8 +53,6 @@ Same as Load/Display Flipnote, but with `get_kwc` instead.
 
 ### Coins
 
-(This needs to be tested)
-
 `post_coins($starCoins, $coins, $anon)`
 
 `$starCoins` is the number of star coins available to the user (max. 99), likewise, `$coins` is the number of regular coins available (max. 999). `$anon` can be `1` or `0`, and is the default value for the "Send comment anonymously" checkbox. 
