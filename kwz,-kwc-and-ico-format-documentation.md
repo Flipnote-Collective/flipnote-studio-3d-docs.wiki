@@ -35,7 +35,7 @@ Note that offsets are from the start of the section, so they include the 8-byte 
 |Offset|Length (Bytes) |Content            |Notes             |
 |:-----|:-----|:------------------|:-----------------|
 |0     |8     |Section header     |(See above)       |
-|8     |4     |Unknown            |                  |
+|8     |4     |CRC32 of section contents (excludes header) | Big endian |
 |12    |4     |Creation timestamp | Unsigned LE int, seconds since midnight Jan 1st, 2000 |
 |16    |4     |Last Edit timestamp | " |
 |20    |4     |Unknown             | seems to be all-zero                   |
