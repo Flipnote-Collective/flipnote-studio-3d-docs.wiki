@@ -4,7 +4,7 @@ Flipnote (.kwz), Comments (.kwc), and Folder Icons (!.ico) all have very similar
 
 This documentation covers all of the section types found in these files, as many are shared between these formats. 
 
-Each of these formats end in a 256-byte long RSA-2048 checksum presumably over the whole file.
+The last 0x100 bytes of these formats end in a SHA256 RSA-2048 checksum over the whole file.
 
 ##Section usage
 
