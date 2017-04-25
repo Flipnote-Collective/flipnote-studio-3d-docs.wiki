@@ -67,6 +67,9 @@ Same as Load/Display Flipnote, but with `get_kwc` instead.
 | `balance`        | Balance as a number |
 | `ticketList`     | List of tickets (seemingly FGW tickets, not eshop ones?) |
 
+### `get_escape_no_stack`
+`get_escape_no_stack` hreftype is the same as the meta tag for history being no_stack; the link will not be added to the history stack.
+
 ### Unstable
 
 `get_rivtoken` makes the app crash
@@ -75,4 +78,4 @@ Same as Load/Display Flipnote, but with `get_kwc` instead.
 
 Several other contenders for href_type values have been spotted in the ROM / RAM:
 
-`post_value`, `get_escape_no_stack`, `post_qr`, `qr_keyword`, `eshop`, `app` 
+`post_value`, `post_qr`, `qr_keyword`, `eshop`, `app` 
