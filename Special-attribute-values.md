@@ -2,6 +2,13 @@
 
 | Value           | Sound Effect |
 |:----------------|:-------------|
+| `page_backward` ||
+| `page_forward`  ||
+| `cancel`        ||
+| `return_frame`  ||
+| `return_top`    ||
+| `popup`         ||
+| `popup_select`  ||
 | `kimochi_cool`  | Something like a lasergun |
 | `kimochi_fun`   | Like the start of a festival? |
 | `kimochi_cute`  | Light twinkle |
