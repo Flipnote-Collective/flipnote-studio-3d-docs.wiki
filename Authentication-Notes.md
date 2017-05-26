@@ -2,7 +2,8 @@ Recently we made a patched version of Flipnote Studio 3D (the EU version), which
 
 At the time of writing we simply changed `https://` to `http://` in an attempt to force authentication with the usual server over plaintext. This fails, however, since it seems that Nintendo's server won't respond to non-SSL requests.
 
-As such, we decided to guess the response on a whim, which seems to have been partially successful. 
+As such, we decided to guess the response on a whim, which seems to have been partially successful.
+**EDIT:** We have successfully MITMed some of their servers to learn more info.
 
 ## Flipnote Gallery World
 
@@ -16,9 +17,9 @@ A POST request is sent with the following:
 
 | Header              | Notes              |
 |:--------------------|:-------------------|
-| `Ugm-Token`         | Likely to be an NNID auth token(?) |
+| `Ugm-Token`         | ServiceToken. |
 | `Ugm-ID`            | User's Flipnote Studio ID in HEX |
-| `Ugm-ShopID`        | Blank, perhaps because the app wasn't released on the EU/US eShop? |
+| `Ugm-ShopID`        | eShop Token sent for Japanese FGW? |
 | `Ugm-MAC`           | Console MAC address in HEX |
 | `Ugm-Region`        | Region ID - [list of values](#region-id-values) |
 | `Ugm-Language`      | Language Code - [list of values] (#language-code-values) |
