@@ -90,7 +90,7 @@ After the 3DS received our response, it sent a GET request to the same URL:
 
 ### Something is wrong
 
-So far we haven't been able to get the 3DS to send us a session ID when it requests another page... and we have no idea why...
+Session IDs are not sent to HTTP - good job Nintendo! This however means Session IDs will have to be implemented by you, the server creator. Good luck dear.
 
 ### Region ID Values
 
