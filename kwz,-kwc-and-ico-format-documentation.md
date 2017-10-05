@@ -1,4 +1,4 @@
-#Overview
+# Overview
 
 Flipnote (.kwz), Comments (.kwc), and Folder Icons (!.ico) all have very similar file structure. 
 
@@ -6,7 +6,7 @@ This documentation covers all of the section types found in these files, as many
 
 The last 0x100 bytes of these formats end in a SHA256 RSA-2048 checksum over the whole file.
 
-##Section usage
+## Section usage
 
 |Magic|Description    |kwz|kwc|ico|
 |:----|:--------------|:-:|:-:|:-:|
@@ -17,7 +17,7 @@ The last 0x100 bytes of these formats end in a SHA256 RSA-2048 checksum over the
 |KMI  |Memo Info      | ✓ | ✓ | ✓ |
 |KSN  |SouNd          | ✓ |   |   |
 
-##Section Headers
+## Section Headers
 
 Each section has its own header, these are 8 bytes long and follow the same structure:
 
@@ -26,11 +26,11 @@ Each section has its own header, these are 8 bytes long and follow the same stru
 |0     |4     |Magic           ||
 |4     |4     |Section length  |Unsigned LE int, doesn't include length of the header|
 
-##Section Documentation
+## Section Documentation
 
 Note that offsets are from the start of the section, so they include the 8-byte header. 
 
-###KFH (File Header) section
+### KFH (File Header) section
 
 |Offset|Length (Bytes) |Content            |Notes             |
 |:-----|:-----|:------------------|:-----------------|
@@ -54,11 +54,11 @@ Note that offsets are from the start of the section, so they include the 8-byte 
 |210   |1     |Flipnote Speed      | Speeds [here](#flipnote-playback-speeds) |
 |211   |1     |Layer Visibility Flags             | TODO |
 
-###KIC (ICon header) section
+### KIC (ICon header) section
 
 This section is always seen empty (with a section length of 0)
 
-###KTN (ThumbNail) section
+### KTN (ThumbNail) section
 
 |Offset|Length (Bytes) |Content            |Notes             |
 |:-----|:-----|:------------------|:-----------------|
@@ -66,7 +66,7 @@ This section is always seen empty (with a section length of 0)
 |8     |4     |Unknown            |                  |
 |12    |4     |JPG image data     |80px x 64px, there is a black border at the bottom |
 
-###KMC (Memo Color) section
+### KMC (Memo Color) section
 
 |Offset|Length (Bytes) |Content            |Notes             |
 |:-----|:-----|:------------------|:-----------------|
@@ -80,7 +80,7 @@ This section is always seen empty (with a section length of 0)
 * Thanks to RAM-editing work by [shutterbug2000](https://github.com/shutterbug2000) we've discovered that "full" frames are divided into 1200 8x8 pixel "blocks". Each of these blocks is represented by *at least* one byte. If the block only uses one byte, then the value refers to a hard-coded pattern (for example, `0x00` = solid white, `0x10` = solid black TODO: get a map of all of these). However, if the block does not match one of these hard-coded patterns, then the raw data is used instead, and the block's data is longer than one byte. We have no idea how to read this raw data yet.
 * Any frames that follow the first frame can alternatively be change-based. We don't know how this works yet either.
 
-###KMI (Memo Info) section
+### KMI (Memo Info) section
 
 This section contains 28 bytes of data for each frame.
 Offsets here are relative to the start of each frame's data.
@@ -105,7 +105,7 @@ Offsets here are relative to the start of each frame's data.
 |23    |1              |Sound effect flags ||
 |24    |4              |Camera usage? Seems to be 0x0000 if not used, 0x0700 if used|
 
-###KSN (SouNd) section
+### KSN (SouNd) section
 
 |Offset|Length (Bytes) |Content            |Notes             |
 |:-----|:-----|:------------------|:-----------------|
@@ -122,7 +122,7 @@ Offsets here are relative to the start of each frame's data.
 |    |{Sound Effect 3 length}     |Sound Effect 3 data ||
 |    |{Sound Effect 4 length}     |Sound Effect 4 data ||
 
-##Notes
+## Notes
 
 #### Flipnote Playback Speeds:
 |In-App Number | Frames / Seconds |
