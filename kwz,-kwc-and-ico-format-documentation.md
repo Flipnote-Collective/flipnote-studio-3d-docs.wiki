@@ -76,9 +76,13 @@ This section is always seen empty (with a section length of 0)
 
 #### Frame data notes:
 
-* 3DS bottom screen resolution is 320 x 240px.
-* Thanks to RAM-editing work by [shutterbug2000](https://github.com/shutterbug2000) we've discovered that "full" frames are divided into 1200 8x8 pixel "blocks". Each of these blocks is represented by *at least* one byte. If the block only uses one byte, then the value refers to a hard-coded pattern (for example, `0x00` = solid white, `0x10` = solid black TODO: get a map of all of these). However, if the block does not match one of these hard-coded patterns, then the raw data is used instead, and the block's data is longer than one byte. We have no idea how to read this raw data yet.
-* Any frames that follow the first frame can alternatively be change-based. We don't know how this works yet either.
+* Frame size is 320 x 240px (but under normal circumstances the outer edges cant be used, since the app puts a border around the bottom screen).
+* Each layer in a frame is divided into 1200 8x8 pixel tiles.
+* Layer data is compressed using an unknown method. According to @MrNbaYoh, `sub_222F0C` handles decompression.
+* After decompression, each layer is 0x9600 bytes long.
+* One tile = 8 horizontal lines of 8 pixels. Each tiles's data starts with its lowermost line.
+* Each tile line is a uint16 offset or index into a table of all possible combinations of pixels that could be used in an 8-pixel line (yes, really). 
+* Any frames that follow the first frame can alternatively be change-based. We don't know how this works yet.
 
 ### KMI (Memo Info) section
 
