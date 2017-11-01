@@ -38,7 +38,7 @@ Note that offsets are from the start of the section, so they include the 8-byte 
 |8     |4     |CRC32 of section contents (excludes header) | Big endian |
 |12    |4     |Creation timestamp | Unsigned LE int, seconds since midnight Jan 1st, 2000 |
 |16    |4     |Last Edit timestamp | " |
-|20    |4     |Unknown             | seems to be all-zero                   |
+|20    |4     |Version (?)         | Unsigned LE int - seen as `0`, `1` or `3` so far|
 |24    |10    |Root Creator Flipnote Studio ID | HEX, null byte at the end |
 |34    |10    |Parent Creator Flipnote Studio ID | " |
 |44    |10    |Current Creator Flipnote Studio ID | " |
