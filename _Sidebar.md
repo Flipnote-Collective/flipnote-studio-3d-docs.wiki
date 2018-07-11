@@ -1,10 +1,6 @@
 ### Formats
 
-[.kwz (Flipnote format)](https://github.com/Flipnote-Collective/flipnote-studio-3d-docs/wiki/kwz,-kwc-and-ico-format-documentation)
-
-[.kwc (Comment format)](https://github.com/Flipnote-Collective/flipnote-studio-3d-docs/wiki/kwz,-kwc-and-ico-format-documentation)
-
-[.ico (Folder icon format)](https://github.com/Flipnote-Collective/flipnote-studio-3d-docs/wiki/kwz,-kwc-and-ico-format-documentation)
+[.kwz (Flipnote format)](https://github.com/Flipnote-Collective/flipnote-studio-3d-docs/wiki/kwz-format)
 
 [.kwpcf (Precache Format)](https://github.com/Flipnote-Collective/flipnote-studio-3d-docs/wiki/.kwpcf-precache-format)
 
