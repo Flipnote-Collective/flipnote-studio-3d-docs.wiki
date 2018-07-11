@@ -134,10 +134,9 @@ Each color is stored as a palette index.
 | uint32 | Sound effect 2 (X) size |
 | uint32 | Sound effect 3 (Y) size |
 | uint32 | Sound effect 4 (up) size |
+| uint32 | CRC32 checksum |
 
-After the header, the audio tracks are stored in the order of BGM, SE1, SE2, SE3, and SE4. Each track begins with a CRC32 checksum (included in the size) followed by raw audio data.
-
-Audio data is mono-channel 4-bit ADPCM with nibbles flipped, sampled at 16364Hz (crystal clear output is still under investigation).
+After the header, the audio tracks are stored in the order of BGM, SE1, SE2, SE3, and SE4. Audio data is mono-channel 4-bit ADPCM with nibbles flipped, sampled at 16364Hz (crystal clear output is still under investigation).
 
 ## Notes
 
