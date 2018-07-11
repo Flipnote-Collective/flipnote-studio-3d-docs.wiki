@@ -15,7 +15,7 @@ Variants are also used for [folder icons](#folder-icons) and [comments](#comment
 
 | Offset | Type   | Details |
 |:-------|:-------|:--------|
-| 0x0    | uint32 | crc32 checksum |
+| 0x0    | uint32 | CRC32 checksum |
 | 0x4    | uint32 | Creation timestamp |
 | 0x8    | uint32 | Last edit timestamp |
 | 0xC    | uint32 | Version - seen as `0`, `1` or `3` so far |
@@ -34,7 +34,7 @@ Variants are also used for [folder icons](#folder-icons) and [comments](#comment
 | 0xCA   | uint8 | Frame speed |
 | 0xCB   | uint8 | Layer visibility flags |
 
-Timestamps are stored as the number of seconds since midnight 1 Jan 2000. Author names are UTF-16 LE strings, padded with nulls, and Author IDs end with a null byte.
+Timestamps are stored as the number of seconds since midnight 1 Jan 2000. Author names are null-padded UTF-16 LE strings and Author IDs end with a null byte.
 
 Filenames are base32-encoded using a custom character sequence of `cwmfjordvegbalksnthpyxquiz012345`. The decoded filename can be unpacked to get the author ID, creation timestamp and modified timestamp.
 
@@ -56,18 +56,18 @@ Filenames are base32-encoded using a custom character sequence of `cwmfjordvegba
 
 ### KFH (Thumbnail)
 
-This section starts with a crc32 checksum followed by the Flipnote's thumbnail stored as JPEG image data. 
+This section starts with a CRC32 checksum followed by the Flipnote's thumbnail stored as JPEG image data. 
 Thumbnails are 80px x 64px, with a black line at the bottom which is normally cropped when displayed in the app.
 
 ### KMC (Frame Data)
 
-Starts with a crc32 checksum followed by compressed frame data. Frames are stored in sequence, split into layer A, layer B, and layer C.
+Starts with a CRC32 checksum followed by compressed frame data. Frames are stored in sequence, split into layer A, layer B, and layer C.
 
 TODO: detail frame decompression
 
 #### Frame data notes:
 
-* Frame size is 320 x 240px (but under normal circumstances the outer edges cant be used, since the app puts a border around the bottom screen).
+* Frame size is 320 x 240px (but under normal circumstances the outer edges can't be used since the app puts a border around the bottom screen).
 * Each layer in a frame is divided into 1200 8x8 pixel tiles.
 * After decompression, each layer is 0x9600 bytes long.
 * One tile = 8 horizontal lines of 8 pixels.
@@ -76,7 +76,7 @@ TODO: detail frame decompression
 
 ### KMI (Frame Meta)
 
-This section starts with a crc32 checksum followed by a table of frame metadata. Each frame entry in the table is 28 bytes long:
+This section starts with a CRC32 checksum followed by a table of frame metadata. Each frame entry in the table is 28 bytes long:
 
 #### Frame Meta Entry
 
@@ -93,7 +93,7 @@ This section starts with a crc32 checksum followed by a table of frame metadata.
 | uint8 | Sound flags |
 | uint32 | Camera flag |
 
-Layer depths range from 0 (nearest) to 6 (furthest), the camera flag is usually 0, but 0x0007 if the frame uses a photo.
+Layer depths range from 0 (nearest) to 6 (furthest). The camera flag is usually 0, but will be 0x0007 if the frame uses a photo.
 
 Diffing and color flags can be unpacked like so:
 ```python
@@ -108,7 +108,7 @@ layer C color 1 = (flags >> 24) & 0xF
 layer C color 2 = (flags >> 28) & 0xF
 ```
 
-Each color is stored as a palette index
+Each color is stored as a palette index.
 
 #### Palette 
 
@@ -135,16 +135,16 @@ Each color is stored as a palette index
 | uint32 | Sound effect 3 (Y) size |
 | uint32 | Sound effect 4 (up) size |
 
-After the header, the audio tracks are stored in the order of BGM, SE1, SE2, SE3, SE4. Each track begins with a crc32 checksum (included in the size) followed by raw audio data.
+After the header, the audio tracks are stored in the order of BGM, SE1, SE2, SE3, and SE4. Each track begins with a CRC32 checksum (included in the size) followed by raw audio data.
 
-Audio data is mono-channel 4-bit ADPCM with nibbles flipped, sampled at 16364Hz.
+Audio data is mono-channel 4-bit ADPCM with nibbles flipped, sampled at 16364Hz (crystal clear output is still under investigation).
 
 ## Notes
 
 ### Comments
 
-Flipnote Gallery World comments use a variant of the kwz format with the extension `.kwc`. The only difference is that comments do not have KTN or KSN sections, and can only ever have 1 frame. Additionally, the diffing flag in the frame's meta entry is always `0x7`.
+Flipnote Gallery World comments use a variant of the KWZ format with the extension `.kwc`. The only difference is that comments do not have KTN or KSN sections, and can only ever have 1 frame. Additionally, the diffing flag in the frame's meta entry is always `0x7`.
 
 ### Folder Icons
 
-Icons used for SD card folders are also a variant of the kwz format, which only use the KMC and KMI sections. 
+Icons used for SD card folders are also a variant of the KWZ format, which only use the KMC and KMI sections. 
