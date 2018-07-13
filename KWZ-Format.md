@@ -1,6 +1,6 @@
-The KWZ format is used to store Flipnote animations. The body of the file is structured into sections which each start with an 8-byte header, then the last 256 bytes is an SHA256 RSA-2048 signature over the whole file.
+The KWZ format is used to store Flipnote animations. The body of the file is structured into sections where each starts with an 8-byte header, then the last 256 bytes is an SHA256 RSA-2048 signature over the whole file.
 
-Variants are also used for [folder icons](#folder-icons) and [comments](#comments).
+Variants of the format are also used for [folder icons](#folder-icons) and [comments](#comments).
 
 #### Section Headers
 
@@ -18,7 +18,7 @@ Variants are also used for [folder icons](#folder-icons) and [comments](#comment
 | 0x0    | uint32 | CRC32 checksum |
 | 0x4    | uint32 | Creation timestamp |
 | 0x8    | uint32 | Last edit timestamp |
-| 0xC    | uint32 | Version - seen as `0`, `1` or `3` so far |
+| 0xC    | uint32 | App version? - seen as `0`, `1` or `3` so far |
 | 0x10   | hex[10] | Root author ID | 
 | 0x1A   | hex[10] | Parent author ID | 
 | 0x24   | hex[10] | Current author ID | 
@@ -30,13 +30,25 @@ Variants are also used for [folder icons](#folder-icons) and [comments](#comment
 | 0xA8   | char[28] | Current filename |
 | 0xC4   | uint16 | Frame count |
 | 0xC6   | uint16 | Thumbnail frame index |
-| 0xC8   | uint16 | Flags |
+| 0xC8   | uint16 | [Flags](#kfh-flags) |
 | 0xCA   | uint8 | Frame speed |
 | 0xCB   | uint8 | Layer visibility flags |
 
-Timestamps are stored as the number of seconds since midnight 1 Jan 2000. Author names are null-padded UTF-16 LE strings and Author IDs end with a null byte.
+Timestamps are stored as the number of seconds since midnight 1 Jan 2000. 
 
+Author names are null-padded UTF-16 LE strings, author IDs are usually displayed with dashes like `xxxx-xxxx-xxxx-xxxxxx` (using lowercase hex).
+ 
 Filenames are base32-encoded using a custom character sequence of `cwmfjordvegbalksnthpyxquiz012345`. The decoded filename can be unpacked to get the author ID, creation timestamp and modified timestamp.
+
+Starting at the lowest bit, layer visibility flags are in the order of Layer A, layer B, layer C. The bit will be set to `1` if the layer is invisible. 
+
+#### KFH flags:
+
+| Bit index (0 = lowest) | Details |
+|:----------|:--------|
+| 0 | Lock flag |
+| 1 | Loop playback flag |
+| 4 | Toolset flag |
 
 #### Flipnote Playback Speeds:
 
@@ -82,7 +94,13 @@ This section starts with a CRC32 checksum followed by a table of frame metadata.
 
 | Type   | Details |
 |:-------|---------|
-| uint32 | Diffing and color flags |
+| 4 bits | Diffing flags |
+| 4 bits | Layer A color 1 |
+| 4 bits | Layer A color 2 |
+| 4 bits | Layer B color 1 |
+| 4 bits | Layer B color 2 |
+| 4 bits | Layer C color 1 |
+| 4 bits | Layer C color 2 |
 | uint16 | Layer A size |
 | uint16 | Layer B size |
 | uint16 | Layer C size |
@@ -93,20 +111,11 @@ This section starts with a CRC32 checksum followed by a table of frame metadata.
 | uint8 | Sound flags |
 | uint32 | Camera flag |
 
-Layer depths range from 0 (nearest) to 6 (furthest). The camera flag is usually 0, but will be 0x0007 if the frame uses a photo.
+Layer depths range from 0 (nearest) to 6 (furthest). 
 
-Diffing and color flags can be unpacked like so:
-```python
-diffing = (flags >> 4) & 0xF
+The camera flag is usually 0, but will be 0x0007 if the frame uses a photo.
 
-paper color = flags & 0xF
-layer A color 1 = (flags >> 8) & 0xF
-layer A color 2 = (flags >> 12) & 0xF
-layer B color 1 = (flags >> 16) & 0xF
-layer B color 2 = (flags >> 20) & 0xF
-layer C color 1 = (flags >> 24) & 0xF
-layer C color 2 = (flags >> 28) & 0xF
-```
+Diffing flags are stored in the order of Layer A, layer B, layer C starting from the lowest bit. The bit will be set to `0` if the layer is based on the same layer from the previous frame.
 
 Each color is stored as a palette index.
 
