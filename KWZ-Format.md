@@ -66,7 +66,7 @@ Starting at the lowest bit, layer visibility flags are in the order of Layer A, 
 | 9     | 24 / 1 |
 | 10    | 30 / 1 |
 
-### KFH (Thumbnail)
+### KTN (Thumbnail)
 
 This section starts with a CRC32 checksum followed by the Flipnote's thumbnail stored as JPEG image data. 
 Thumbnails are 80px x 64px, with a black line at the bottom which is normally cropped when displayed in the app.
