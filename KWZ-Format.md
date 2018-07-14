@@ -77,13 +77,13 @@ Starts with a CRC32 checksum followed by compressed frame data. Frames are store
 
 Frame size is 320 x 240, although under normal circumstances the outer edges can't be drawn on since the app puts a border around the bottom screen.
 
-Layers are divided into 1200 8 x 8 tiles. Every horizontal line in the tile is defined a [line table](#line-table) index. Bitpacking is used to achieve minimal data usage.
+Layers are divided into 1200 8 x 8 tiles. Every horizontal line in the tile is defined as a [line table](#line-table) index, where the line table contains every possible combination of pixels for a line. Bitpacking is used to achieve minimal data usage.
 
 ### Tile arrangement
 
-Tiles are arranged from left-to-right, top-to-bottom, but are grouped into larger tiles which are 128 x 128 unless they fall off the edge of the frame. 
+Tiles (shown in red) are grouped into larger tiles (shown in blue) which are 128 x 128 unless they fall off the edge of the frame. Tiles are stored in sequence from left-to-right, top to bottom.
 
-TODO: graphics explaining this because it's maybe a bit difficult to describe.
+![](https://raw.githubusercontent.com/Flipnote-Collective/flipnote-studio-3d-docs/master/img/tile_arrangement.png)
 
 The following pseudocode shows how we currently deal with this:
 
@@ -133,7 +133,9 @@ tile = [linetable[line_index]] * 8
 
 Like type 0, all lines use a commonly occurring line index, given by a single 5-bit value. *However*, every other line is rotated one pixel to the left, so [table 1](#table-1) is used to get the index for odd lines and [table 2](#table-2) is used for even ones.
 
-TODO: include an image showing an example of this pattern?
+This tile type is most commonly used for pixel patterns created with the paintbrush tool:
+
+![](https://github.com/Flipnote-Collective/flipnote-studio-3d-docs/blob/master/img/type_2_pattern_example.png)
 
 Pseudocode:
 ```python
