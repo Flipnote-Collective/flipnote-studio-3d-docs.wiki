@@ -107,7 +107,7 @@ for large_tile_y = 0; large_tile_y < 240; large_tile_y += 128:
 
 ### Tile decompression
 
-The compression is given by reading a 3-bit value
+Each tile starts with a 3-bit value which gives the type of compression it uses:
 
 #### Tile type 0
 
