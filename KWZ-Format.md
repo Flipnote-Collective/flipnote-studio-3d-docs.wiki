@@ -2,16 +2,16 @@ The KWZ format is used to store Flipnote animations. The body of the file is str
 
 Variants of the format are also used for [folder icons](#folder-icons) and [comments](#comments).
 
-#### Section Headers
+### Section Headers
 
 | Type    | Details |
 |:--------|:--------|
 | char[4] | Section magic (only first 3 chars are used?) |
 | uint32  | Section size (not including header) |
 
-## Sections
+# Sections
 
-### KFH (File Header)
+## KFH (File Header)
 
 | Offset | Type   | Details |
 |:-------|:-------|:--------|
@@ -42,7 +42,7 @@ Filenames are base32-encoded using a custom character sequence of `cwmfjordvegba
 
 Starting at the lowest bit, layer visibility flags are in the order of Layer A, layer B, layer C. The bit will be set to `1` if the layer is invisible. 
 
-#### KFH flags:
+### KFH flags:
 
 | Bit index (0 = lowest) | Details |
 |:----------|:--------|
@@ -50,7 +50,7 @@ Starting at the lowest bit, layer visibility flags are in the order of Layer A, 
 | 1 | Loop playback flag |
 | 4 | Toolset flag |
 
-#### Flipnote Playback Speeds:
+### Flipnote Playback Speeds:
 
 | Value | Frames / Seconds |
 |:------|:-----------------|
@@ -66,31 +66,238 @@ Starting at the lowest bit, layer visibility flags are in the order of Layer A, 
 | 9     | 24 / 1 |
 | 10    | 30 / 1 |
 
-### KTN (Thumbnail)
+## KTN (Thumbnail)
 
 This section starts with a CRC32 checksum followed by the Flipnote's thumbnail stored as JPEG image data. 
 Thumbnails are 80px x 64px, with a black line at the bottom which is normally cropped when displayed in the app.
 
-### KMC (Frame Data)
+## KMC (Frame Data)
 
 Starts with a CRC32 checksum followed by compressed frame data. Frames are stored in sequence, split into layer A, layer B, and layer C.
 
-TODO: detail frame decompression
+Frame size is 320 x 240, although under normal circumstances the outer edges can't be drawn on since the app puts a border around the bottom screen.
 
-#### Frame data notes:
+Layers are divided into 1200 8 x 8 tiles. Every horizontal line in the tile is defined a [line table](#line-table) index. Bitpacking is used to achieve minimal data usage.
 
-* Frame size is 320 x 240px (but under normal circumstances the outer edges can't be used since the app puts a border around the bottom screen).
-* Each layer in a frame is divided into 1200 8x8 pixel tiles.
-* After decompression, each layer is 0x9600 bytes long.
-* One tile = 8 horizontal lines of 8 pixels.
-* Each tile line is a uint16 offset or index into a table of all possible combinations of pixels that could be used in an 8-pixel line (yes, really). 
-* Any frames that follow the first frame can be change-based.
+### Tile arrangement
 
-### KMI (Frame Meta)
+Tiles are arranged from left-to-right, top-to-bottom, but are grouped into larger tiles which are 128 x 128 unless they fall off the edge of the frame. 
+
+TODO: graphics explaining this because it's maybe a bit difficult to describe.
+
+The following pseudocode shows how we currently deal with this:
+
+```python
+for large_tile_y = 0; large_tile_y < 240; large_tile_y += 128:
+
+  for large_tile_x = 0; large_tile_x < 320; large_tile_x += 128:
+
+    for tile_y = 0; tile_y < 128; tile_y += 8:
+      y = large_tile_y + tile_y
+      # if the tile falls off the bottom of the frame, jump to the next large tile
+      if y >= 240: break
+
+      for tile_x = 0; tile_x < 128; tile_x += 8:
+        x = large_tile_x + tile_x
+        # if the tile falls off the right of the frame, jump to the next small tile row
+        if x >= 320: break
+
+        # ... decode tile -- (x, y) is the position of the tile's top-left corner
+```
+
+### Tile decompression
+
+The compression is given by reading a 3-bit value
+
+#### Tile type 0
+
+All lines are the same and use one of the commonly occurring line indexes defined in [table 1](#table-1). A single 5-bit value provides an index for [table 1](#table-1), which in turn gives the [linetable](#line-table) index.
+
+Pseudocode:
+```python
+line_index = table1[read_bits(5)]
+tile = [linetable[line_index]] * 8
+```
+
+#### Tile type 1
+
+All lines are the same like in type 0, but instead a 13-bit value gives the line index directly.
+
+Pseudocode:
+```python
+line_index = read_bits(13)
+tile = [linetable[line_index]] * 8
+```
+
+#### Tile type 2
+
+Like type 0, all lines use a commonly occurring line index, given by a single 5-bit value. *However*, every other line is rotated one pixel to the left, so [table 1](#table-1) is used to get the index for odd lines and [table 2](#table-2) is used for even ones.
+
+TODO: include an image showing an example of this pattern?
+
+Pseudocode:
+```python
+index = read_bits(5)
+line_index_a = table1[index]
+line_index_b = table2[index]
+a = linetable[line_index_a]
+b = linetable[line_index_b]
+tile = [a, b, a, b, a, b, a, b]
+```
+
+#### Tile type 3
+
+Same as type 3, except a 13-bit value gives the line index for odd lines directly. Indexes for even lines are translates using [table 3](#table-3).
+
+Pseudocode:
+```python
+line_index_a = read_bits(13)
+line_index_b = table3[line_index_a]
+a = linetable[line_index_a]
+b = linetable[line_index_b]
+tile = [a, b, a, b, a, b, a, b]
+```
+
+#### Tile type 4
+
+Each line can either be a 5-bit common line index from [table 1](#table-1), or a 13-bit line index. The tile starts with an 8-bit mask which indicates which to use for each line.
+
+Pseudocode:
+```python
+mask = read_bits(8)
+for i in range(8):
+  if mask & (1 << i):
+    line_index = table1[read_bits(5)]
+  else:
+    line_index = read_bits(13)
+  tile[i] = linetable[line_index]
+```
+
+#### Tile type 5
+
+This indicates that one or more tiles have not changed since the previous frame, so they can be skipped. A 5-bit value gives the number of tiles to skip *after* the current one.
+
+#### Tile type 6
+
+Not used.
+
+#### Tile type 7
+
+The lines in this tile are arranged in a pattern of two components (A and B). A 2-bit value describes the pattern type (detailed below), followed by a 1-bit value.
+
+If the 1-bit value is set to `1`, then A and B should be read as 5-bit [table 1](#table-1) indexes, and the pattern type should also be incremented by 1.
+
+If the 1-bit value is `0`, then A and B should be read as 13-bit line indexes.
+
+| Pattern Type | Pattern |
+|:-------------|:--------|
+| 0 | `A B A B A B A B` |
+| 1 | `A A B A A B A A` |
+| 2 | `A B A A B A A B` |
+| 3 | `A B B A B B A B` |
+
+Pseudocode:
+```python
+pattern = read_bits(2)
+use_table = read_bits(1)
+
+if use_table:
+  line_index_a = table1[read_bits(5)]
+  line_index_b = table1[read_bits(5)]
+  pattern = (pattern + 1) % 4
+else:
+  line_index_a = read_bits(13)
+  line_index_b = read_bits(13)
+
+a = linetable[line_index_a]
+b = linetable[line_index_b]
+
+if pattern == 0: tile = [a, b, a, b, a, b, a, b]
+if pattern == 1: tile = [a, a, b, a, a, b, a, a]
+if pattern == 2: tile = [a, b, a, a, b, a, a, b]
+if pattern == 3: tile = [a, b, b, a, b, b, a, b]
+```
+
+### Decompression tables
+
+#### Table 1
+
+Represents indexes for commonly occuring lines:
+
+```python
+0x0000, 0x0CD0, 0x19A0, 0x02D9, 0x088B, 0x0051, 0x00F3, 0x0009,
+0x001B, 0x0001, 0x0003, 0x05B2, 0x1116, 0x00A2, 0x01E6, 0x0012,
+0x0036, 0x0002, 0x0006, 0x0B64, 0x08DC, 0x0144, 0x00FC, 0x0024,
+0x001C, 0x0004, 0x0334, 0x099C, 0x0668, 0x1338, 0x1004, 0x166C
+```
+
+#### Table 2
+
+Represents the same common lines as table 1, but their pixels are rotated one place to the left, so they have different indexes:
+
+```python
+0x0000, 0x0CD0, 0x19A0, 0x0003, 0x02D9, 0x088B, 0x0051, 0x00F3, 
+0x0009, 0x001B, 0x0001, 0x0006, 0x05B2, 0x1116, 0x00A2, 0x01E6, 
+0x0012, 0x0036, 0x0002, 0x02DC, 0x0B64, 0x08DC, 0x0144, 0x00FC, 
+0x0024, 0x001C, 0x099C, 0x0334, 0x1338, 0x0668, 0x166C, 0x1004
+```
+
+#### Table 3
+
+Represents indexes for all possible lines, but where the line's pixels are first rotated one place to the left. This table is 6561 items long, but fortunately it is possible to generate it:
+
+```python
+table3 = Array(6561)
+index = 0
+values = [0, 3, 7, 1, 4, 8, 2, 5, 6]
+for a = 0; a < 9; a += 1:
+  for b = 0; b < 9; b += 1:
+    for c = 0; c < 9; c += 1:
+      for d = 0; d < 9; d += 1:
+        table3[index] = ((values[a] * 9 + values[b]) * 9 + values[c]) * 9 + values[d]
+        index += 1
+```
+
+#### Line table
+
+Contains every possible combination of pixels for an 8-pixel line. This can be generated too -- our method creates the linetable as an array of 6561 items, where each item represents a line of 8 pixels. Pixel values are `0` for transparent, `1` for layer color 1 and `2` for layer color 2:
+
+```python
+linetable = Array(6561, 8)
+index = 0
+for a = 0; a < 3; a += 1:
+  for b = 0; b < 3; b += 1:
+    for c = 0; c < 3; c += 1:
+      for d = 0; d < 3; d += 1:
+        for e = 0; e < 3; e += 1:
+          for f = 0; f < 3; f += 1:
+            for g = 0; g < 3; g += 1:
+              for h = 0; h < 3; h += 1:
+                linetable[index] = [b, a, d, c, f, e, h, g]
+                index += 1
+```
+
+For reference, the linetable Nintendo uses for the app is 4-bits-per-pixel, where the packed pixel order is `2, 1, 4, 3, 6, 5, 8, 7` and pixel values are `0x0` for transparent, `0x1` for layer color 1 and `0xF` for layer color 2. This can be generated like so:
+
+```python
+linetable = Array(6561)
+values = [0, 1, 0xF, 0x10, 0x11, 0x1F, 0xF0, 0xF1, 0xFF]
+index = 0
+for a = 0; a < 9; a += 1:
+  for b = 0; b < 9; b += 1:
+    for c = 0; c < 9; c += 1:
+      for d = 0; d < 9; d += 1:
+        linetable[index] = (values[d] << 24) | (values[c] << 16) | (values[d] << 8) | values[a]
+        index += 1
+```
+
+We find that using generating the linetable *our* way is easier to work with though, since pixel values and order are a bit more normal. :P
+
+## KMI (Frame Meta)
 
 This section starts with a CRC32 checksum followed by a table of frame metadata. Each frame entry in the table is 28 bytes long:
 
-#### Frame Meta Entry
+### Frame Meta Entry
 
 | Type   | Details |
 |:-------|---------|
@@ -119,7 +326,7 @@ Diffing flags are stored in the order of Layer A, layer B, layer C starting from
 
 Each color is stored as a palette index.
 
-#### Palette 
+### Palette 
 
 | Index | Name	 | HEX color |
 |:------|:-------|:----------|
@@ -131,9 +338,9 @@ Each color is stored as a palette index.
 | 5     | blue   | #06aeff   |
 | 6     | transparent (paper only)   | #ffffff |
 
-### KSN (Sound Data)
+## KSN (Sound Data)
 
-#### Sound Header
+### Sound Header
 
 | Type   | Description |
 |:-------|:------------|
