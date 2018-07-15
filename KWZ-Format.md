@@ -116,7 +116,17 @@ All lines are the same and use one of the commonly occurring line indexes define
 Pseudocode:
 ```python
 line_index = table1[read_bits(5)]
-tile = [linetable[line_index]] * 8
+line = linetable[line_index]
+tile = [
+ line,
+ line,
+ line,
+ line,
+ line,
+ line,
+ line,
+ line,
+]
 ```
 
 #### Tile type 1
@@ -126,7 +136,17 @@ All lines are the same like in type 0, but instead a 13-bit value gives the line
 Pseudocode:
 ```python
 line_index = read_bits(13)
-tile = [linetable[line_index]] * 8
+line = linetable[line_index]
+tile = [
+ line,
+ line,
+ line,
+ line,
+ line,
+ line,
+ line,
+ line,
+]
 ```
 
 #### Tile type 2
