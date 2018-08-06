@@ -1,4 +1,4 @@
-The KWZ format is used to store Flipnote animations. The body of the file is structured into sections where each starts with an 8-byte header, then the last 256 bytes is an SHA256 RSA-2048 signature over the whole file.
+The KWZ format is used to store Flipnote animations. The body of the file is structured into sections where each starts with an 8-byte header, then the last 256 bytes is an SHA-256 RSA-2048 signature over the whole file.
 
 Variants of the format are also used for [folder icons](#folder-icons) and [comments](#comments).
 
@@ -385,3 +385,6 @@ Flipnote Gallery World comments use a variant of the KWZ format with the extensi
 ### Folder Icons
 
 Icons used for SD card folders are also a variant of the KWZ format, which only use the KMC and KMI sections. 
+
+### RSA Signature
+The final 256 bytes of a KWZ file should consist of a SHA-256 RSA-2048 signature over the rest of the file. The private key for this, in DER format, can be found in a memory dump of Flipnote Studio 3D in plaintext; it will begin with the bytes `30 82 04` (hexadecimal form) and its SHA-256 checksum should match `E6892FF794E8A768C9ECC76152C4E72823514366B3A206298F5CB603D5EB797A`.
