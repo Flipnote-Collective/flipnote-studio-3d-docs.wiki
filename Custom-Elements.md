@@ -50,7 +50,7 @@ Same as [kwselector](#kwselector), but with additional `x` and `y` attributes to
 
 ### kwselector
 
-`kwselector` is used for dropdown menus, it shares all the same attributes as `kwbutton`, along with `enabled`, which has an unknown use, but can be set to either "on"` or `"off"`. Ensure to set src and width/height.
+`kwselector` is used for dropdown menus, it shares all the same attributes as `kwbutton`, along with `enable`, which can be set to either "on"` or `"off"`. Ensure to set src and width/height.
 
 Each dropdown item is specified using a group of attributes. Where `$i` is the index of the item, starting at 1:
 
