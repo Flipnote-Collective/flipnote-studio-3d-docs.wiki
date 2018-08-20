@@ -58,7 +58,7 @@ Each dropdown item is specified using a group of attributes. Where `$i` is the i
 |:----------------|:------|
 | `item$i_text`   | Item label |
 | `item$i_href`   | Item link |
-| `item$i_value`  | Used for [kwselector](#kwselectorpost) |
+| `item$i_value`  | Used for [kwselectorpost](#kwselectorpost) |
 | `item$i_sound`  | Item sound, optional |
 | `item$i_enable` | Unsure (not seen), optional |
 
