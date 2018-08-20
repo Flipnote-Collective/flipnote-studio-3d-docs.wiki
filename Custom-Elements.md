@@ -84,8 +84,11 @@ Each dropdown item is specified using a group of attributes. Where `$i` is the i
 
 ### kwselectorpost
 
-Same as [kwselector](#kwselector), but item$i_href is unused, and item$i_value is sent when POSTing with `hreftype` `post_value`.
+Same as [kwselector](#kwselector), but item$i_href is unused, and item$i_value is sent when POSTing with `hreftype` `post_value`. In addition, the `name` attribute must be specified so it can be sent for the POST.
 
 ### kwcheckboxpost
 
-Not seen so far, usage unknown
+| attribute       | usage |
+|:----------------|:------|
+| `check`         | `on` or `off`, default state for the checkbox |
+| `name`          | Name sent as part of the POST request |
