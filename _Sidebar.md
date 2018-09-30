@@ -2,7 +2,9 @@
 
 [.kwz (Flipnote format)](https://github.com/Flipnote-Collective/flipnote-studio-3d-docs/wiki/kwz-format)
 
-[.kwpcf (Precache Format)](https://github.com/Flipnote-Collective/flipnote-studio-3d-docs/wiki/.kwpcf-precache-format)
+[.kwpcf (Precache format)](https://github.com/Flipnote-Collective/flipnote-studio-3d-docs/wiki/.kwpcf-precache-format)
+
+[.lst (Playlist format)](https://github.com/Flipnote-Collective/flipnote-studio-3d-docs/wiki/lst-format)
 
 ### Web client
 
