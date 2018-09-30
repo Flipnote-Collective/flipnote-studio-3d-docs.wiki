@@ -317,7 +317,7 @@ We find that using generating the linetable *our* way is easier to work with tho
 
 ## KMI (Frame Meta)
 
-This section starts with a CRC32 checksum followed by a table of frame metadata. Each frame entry in the table is 28 bytes long:
+This section starts contains a table of metadata for each frame. Each entry in the table is 28 bytes long:
 
 ### Frame Meta Entry
 
