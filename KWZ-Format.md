@@ -1,4 +1,4 @@
-The KWZ format is used to store Flipnote animations. The body of the file is structured into sections where each starts with an 8-byte header, then the last 256 bytes is an SHA-256 RSA-2048 signature over the whole file.
+The KWZ format is used to store Flipnote animations. The body of the file is structured into sections, each of which begins with an 8-byte header. The last 256 bytes of a KWZ is an SHA-256 RSA-2048 signature over the whole file.
 
 Variants of the format are also used for [folder icons](#folder-icons) and [comments](#comments).
 
@@ -73,11 +73,11 @@ Thumbnails are 80px x 64px, with a black line at the bottom which is normally cr
 
 ## KMC (Frame Data)
 
-Starts with a CRC32 checksum followed by compressed frame data. Frames are stored in sequence, split into layer A, layer B, and layer C.
+Starts with a CRC32 checksum followed by compressed frame data. Frames are stored in sequence, split into　seperate images for layer A, layer B, and layer C.
 
-Frame size is 320 x 240, although under normal circumstances the outer edges can't be drawn on since the app puts a border around the bottom screen.
+Frames are 320 x 240 pixels, although under normal circumstances the outer edges can't be drawn on since the app puts a border around the bottom screen.
 
-Layers are divided into 1200 8 x 8 tiles. Every horizontal line in the tile is defined as a [line table](#line-table) index, where the line table contains every possible combination of pixels for a line. Bitpacking is used to achieve minimal data usage.
+Layers are divided into 1200 8 x 8 tiles. Every horizontal line in the tile references a [line table](#line-table) index, where the line table contains every possible combination of pixels for a line. Bitpacking is used to achieve minimal data size.
 
 ### Tile arrangement
 
@@ -372,9 +372,9 @@ Each color is stored as a palette index.
 | uint32 | Sound effect 2 (X) size |
 | uint32 | Sound effect 3 (Y) size |
 | uint32 | Sound effect 4 (up) size |
-| uint32 | CRC32 checksum |
+| uint32 | CRC32 checksum of the audio tracks |
 
-After the header, the audio tracks are stored in the order of BGM, SE1, SE2, SE3, and SE4. Audio data is mono-channel 4-bit ADPCM with nibbles flipped, sampled at 16364Hz (crystal clear output is still under investigation).
+After the header, the audio tracks are stored in the order of BGM, SE1, SE2, SE3, and SE4. Audio data is mono-channel 4-bit ADPCM with nibbles flipped, sampled at 16364Hz. We think there may be some kind of compression over the audio data, however this hasn't been pinpointed yet.
 
 ## Notes
 
@@ -387,4 +387,7 @@ Flipnote Gallery World comments use a variant of the KWZ format with the extensi
 Icons used for SD card folders are also a variant of the KWZ format, which only use the KMC and KMI sections. 
 
 ### RSA Signature
-The final 256 bytes of a KWZ file should consist of a SHA-256 RSA-2048 signature over the rest of the file. The private key for this, in DER format, can be found in a memory dump of Flipnote Studio 3D in plaintext; it will begin with the bytes `30 82 04` (hexadecimal form) and its SHA-256 checksum should match `E6892FF794E8A768C9ECC76152C4E72823514366B3A206298F5CB603D5EB797A`.
+
+The final 256 bytes of a KWZ file should consist of a SHA-256 RSA-2048 signature over the rest of the file. The DER format private key can be found as plaintext in memory. 
+
+It will begin with the bytes `0x30 0x82 0x04` and its SHA-256 checksum should match `E6892FF794E8A768C9ECC76152C4E72823514366B3A206298F5CB603D5EB797A`.
