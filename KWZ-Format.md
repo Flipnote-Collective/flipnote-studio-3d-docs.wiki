@@ -6,8 +6,10 @@ Variants of the format are also used for [folder icons](#folder-icons) and [comm
 
 | Type    | Details |
 |:--------|:--------|
-| char[4] | Section magic (only first 3 chars are used?) |
+| char[4] | Section magic |
 | uint32  | Section size (not including header) |
+
+The first 3 chars of the section magic identify the section type, and the last char seems to be used for flags of some kind but the meaning of these isn't known. 
 
 # Sections
 
@@ -40,9 +42,15 @@ Author names are null-padded UTF-16 LE strings, author IDs are usually displayed
  
 Filenames are base32-encoded using a custom character sequence of `cwmfjordvegbalksnthpyxquiz012345`. The decoded filename can be unpacked to get the author ID, creation timestamp and modified timestamp.
 
-Starting at the lowest bit, layer visibility flags are in the order of Layer A, layer B, layer C. The bit will be set to `1` if the layer is invisible. 
+### Layer visibility flags
 
-### KFH flags:
+| Bit index (0 = lowest) | Details |
+|:--|:------------------|
+| 0 | Layer A invisible |
+| 1 | Layer B invisible |
+| 2 | Layer C invisible |
+
+### KFH flags
 
 | Bit index (0 = lowest) | Details |
 |:----------|:--------|
@@ -73,11 +81,13 @@ Thumbnails are 80px x 64px, with a black line at the bottom which is normally cr
 
 ## KMC (Frame Data)
 
-Starts with a CRC32 checksum followed by compressed frame data. Frames are stored in sequence, split into　seperate images for layer A, layer B, and layer C.
+Starts with a CRC32 checksum followed by compressed frame data. Frames are stored in playback sequence, and split into seperate images for layer A, layer B, and layer C.
 
-Frames are 320 x 240 pixels, although under normal circumstances the outer edges can't be drawn on since the app puts a border around the bottom screen.
+The frame size is 320 x 240 pixels, although under normal circumstances the outer edges can't be drawn on since the app puts a border around the bottom screen.
 
-Layers are divided into 1200 8 x 8 tiles. Every horizontal line in the tile references a [line table](#line-table) index, where the line table contains every possible combination of pixels for a line. Bitpacking is used to achieve minimal data size.
+Layers are divided into 8x8 tiles; 1200 in total. Every horizontal line in the tile references a [line table](#line-table) index. The line table contains every possible combination of pixels for a line. 
+
+Bitpacking is used to achieve minimal data size.
 
 ### Tile arrangement
 
@@ -348,7 +358,7 @@ Diffing flags are stored in the order of Layer A, layer B, layer C starting from
 
 Each color is stored as a palette index.
 
-### Palette 
+### Frame Palette 
 
 | Index | Name	 | HEX color |
 |:------|:-------|:----------|
@@ -358,7 +368,7 @@ Each color is stored as a palette index.
 | 3     | yellow | #ffe600   |
 | 4     | green  | #008232   |
 | 5     | blue   | #06aeff   |
-| 6     | transparent (paper only)   | #ffffff |
+| 6     | transparent (paper only)   | - |
 
 ## KSN (Sound Data)
 
@@ -388,6 +398,6 @@ Icons used for SD card folders are also a variant of the KWZ format, which only 
 
 ### RSA Signature
 
-The final 256 bytes of a KWZ file should consist of a SHA-256 RSA-2048 signature over the rest of the file. The DER format private key can be found as plaintext in memory. 
+The final 256 bytes of a KWZ file should consist of an SHA-256 RSA-2048 signature over the rest of the file. The DER format private key can be found as plaintext in memory. 
 
 It will begin with the bytes `0x30 0x82 0x04` and its SHA-256 checksum should match `E6892FF794E8A768C9ECC76152C4E72823514366B3A206298F5CB603D5EB797A`.
