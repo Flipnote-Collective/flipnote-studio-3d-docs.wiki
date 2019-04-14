@@ -384,7 +384,60 @@ Each color is stored as a palette index.
 | uint32 | Sound effect 4 (up) size |
 | uint32 | CRC32 checksum of the audio tracks |
 
-After the header, the audio tracks are stored in the order of BGM, SE1, SE2, SE3, and SE4. Audio data is mono-channel 4-bit ADPCM with nibbles flipped, sampled at 16364Hz. We think there may be some kind of compression over the audio data, however this hasn't been pinpointed yet.
+After the header, the audio tracks are stored in the order of BGM, SE1, SE2, SE3, and SE4. 
+
+### Sound data
+
+Sound data is mono-channel IMA ADPCM sampled at 16364Hz. That said, Nintendo's implementation differs from the norm ever so slightly (of course!), and these differences need to be accounted for in order to accurately decode audio.
+
+Typically 4-bit IMA ADPCM data is used, however in order to save filespace, the audio may switch into a 2-bit sample mode in places where the audio signal is relatively flat. The decoder will read the next sample as a 2-bit value if the previous sample was below 18, or if it is only possible to read 2 bits from the current byte (conveniently, the audio encoder avoids 4-bit samples that overlap byte boundaries).
+
+In addition, there are a couple of small divergences from the IMA ADPCM standard:
+* The decoder uses the standard IMA ADPCM step table, but with an extra `0` at the end. The reason for this isn't exactly clear.
+* The step index is clamped between `0` and `79`, compared to the standard `0` to `88`.
+* The diff is clamped to between `-2048` and `2048`, compared to the standard `-32767` to `32767`.
+
+The full step table is:
+
+```python
+7, 8, 9, 10, 11, 12, 13, 14, 16, 17,
+19, 21, 23, 25, 28, 31, 34, 37, 41, 45,
+50, 55, 60, 66, 73, 80, 88, 97, 107, 118,
+130, 143, 157, 173, 190, 209, 230, 253, 279, 307,
+337, 371, 408, 449, 494, 544, 598, 658, 724, 796,
+876, 963, 1060, 1166, 1282, 1411, 1552, 1707, 1878, 2066,
+2272, 2499, 2749, 3024, 3327, 3660, 4026, 4428, 4871, 5358,
+5894, 6484, 7132, 7845, 8630, 9493, 10442, 11487, 12635, 13899,
+15289, 16818, 18500, 20350, 22385, 24623, 27086, 29794, 32767, 0
+```
+
+Since this is fairly complex, here is pseudocode to convert the sound data to 16-bit signed PCM:
+
+```python
+# initial decoder state:
+prev_diff = 0
+prev_step_index = 40
+
+for track_offset = 0; track_offset < track_length; track_offset += 1:
+  byte = track_data[track_offset]
+  bit_pos = 0
+  while bit_pos < 8:
+    if prev_step_index < 18 or bit_pos == 6:
+      # read 2-bit sample
+      sample = (byte >> bit_pos) & 0x3
+      # get diff
+      step = step_table[prev_step_index];
+    let diff = step >> 3;
+    if (sample & 1) diff += step;
+    if (sample & 2) diff = -diff;
+      diff = prev_diff + ADPCM_SAMPLE_TABLE_2[sample + 4 * prevStepIndex];
+      # get step index
+      stepIndex = prevStepIndex + ADPCM_INDEX_TABLE_2[sample];
+       bit_pos += 2
+    else:
+      # read 4-bit sample
+
+```
 
 ## Notes
 
