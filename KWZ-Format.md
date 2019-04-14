@@ -396,6 +396,7 @@ In addition, there are a couple of small divergences from the IMA ADPCM standard
 * The decoder uses the standard IMA ADPCM step table, but with an extra `0` at the end. The reason for this isn't exactly clear.
 * The step index is clamped between `0` and `79`, compared to the standard `0` to `88`.
 * The diff is clamped to between `-2048` and `2048`, compared to the standard `-32767` to `32767`.
+* The diff value is also multiplied by 16 after being clamped.
 
 The full step table is:
 
@@ -414,12 +415,29 @@ The full step table is:
 Since this is fairly complex, here is pseudocode to convert the sound data to 16-bit signed PCM:
 
 ```python
+# index table for 2-bit samples
+index_table_2 = [
+  -1,  2,
+  -1,  2,
+]
+
+# index table for 4-bit samples
+index_table_4 = [
+  -1, -1, -1, -1, 2, 4, 6, 8,
+  -1, -1, -1, -1, 2, 4, 6, 8,
+]
+
+# we don't know how long the unpacked audio is, 
+# so create an output buffer with enough space for 60 seconds of audio at 16364 Hz
+output_buffer = Array(16364 * 60)
+output_offset = 0
+
 # initial decoder state:
 prev_diff = 0
 prev_step_index = 40
 
 for track_offset = 0; track_offset < track_length; track_offset += 1:
-  byte = track_data[track_offset]
+  byte = track_buffer[track_offset]
   bit_pos = 0
   while bit_pos < 8:
     if prev_step_index < 18 or bit_pos == 6:
@@ -427,16 +445,38 @@ for track_offset = 0; track_offset < track_length; track_offset += 1:
       sample = (byte >> bit_pos) & 0x3
       # get diff
       step = step_table[prev_step_index];
-    let diff = step >> 3;
-    if (sample & 1) diff += step;
-    if (sample & 2) diff = -diff;
-      diff = prev_diff + ADPCM_SAMPLE_TABLE_2[sample + 4 * prevStepIndex];
+      diff = step >> 3
+      if sample & 1: diff += step
+      if sample & 2: diff = -diff
+      diff = prev_diff + diff
       # get step index
-      stepIndex = prevStepIndex + ADPCM_INDEX_TABLE_2[sample];
-       bit_pos += 2
+      step_index = prev_step_index + index_table_2[sample]
+      bit_pos += 2
     else:
       # read 4-bit sample
+      sample = (byte >> bit_pos) & 0xF
+      # get diff
+      step = step_table[prev_step_index];
+      diff = step >> 3
+      if sample & 4: diff += step
+      if sample & 2: diff += step >> 1
+      if sample & 1: diff += step >> 2
+      if sample & 8: diff = -diff
+      diff = prev_diff + diff
+      # get step index
+      step_index = prev_step_index + index_table_4[sample]
+      bit_pos += 4
 
+    # clamp step index and diff
+    step_index = max(0, min(step_index, 79))
+    diff = max(-2048, min(diff, 2048)) * 16
+
+    output_buffer[output_offset] = diff
+    output_offset +=1
+    
+    # set prev decoder state
+    prev_step_index = step_index
+    prev_diff = diff
 ```
 
 ## Notes
