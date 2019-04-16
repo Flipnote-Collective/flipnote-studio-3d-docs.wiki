@@ -254,7 +254,7 @@ if pattern == 3: tile = [a, b, b, a, b, b, a, b]
 
 #### Table 1
 
-Represents indexes for commonly occuring lines:
+Represents indexes for commonly occurring lines:
 
 ```python
 0x0000, 0x0CD0, 0x19A0, 0x02D9, 0x088B, 0x0051, 0x00F3, 0x0009,
@@ -295,6 +295,8 @@ for a = 0; a < 9; a += 1:
 Contains every possible combination of pixels for an 8-pixel line. This can be generated too -- our method creates the linetable as an array of 6561 items, where each item represents a line of 8 pixels. Pixel values are `0` for transparent, `1` for layer color 1 and `2` for layer color 2:
 
 ```python
+# for this example, the line table is a 2d array of size [6561][8]
+# linetable should be of type uint8[][]
 linetable = Array(6561, 8)
 index = 0
 for a = 0; a < 3; a += 1:
@@ -309,7 +311,7 @@ for a = 0; a < 3; a += 1:
                 index += 1
 ```
 
-For reference, the linetable Nintendo uses for the app is 4-bits-per-pixel, where the packed pixel order is `2, 1, 4, 3, 6, 5, 8, 7` and pixel values are `0x0` for transparent, `0x1` for layer color 1 and `0xF` for layer color 2. This can be generated like so:
+Just for reference, the linetable Nintendo uses for the app is 4-bits-per-pixel, where the packed pixel order is `2, 1, 4, 3, 6, 5, 8, 7` and pixel values are `0x0` for transparent, `0x1` for layer color 1 and `0xF` for layer color 2. This can be generated like so:
 
 ```python
 linetable = Array(6561)
@@ -323,7 +325,7 @@ for a = 0; a < 9; a += 1:
         index += 1
 ```
 
-We find that using generating the linetable *our* way is easier to work with though, since pixel values and order are a bit more normal. :P
+We find that using generating the linetable our way is easier to work with though, since pixel values and order are a bit more workable.
 
 ## KMI (Frame Meta)
 
@@ -397,6 +399,7 @@ In addition, there are a couple of small divergences from the IMA ADPCM standard
 * The step index is clamped between `0` and `79`, compared to the standard `0` to `88`.
 * The diff is clamped to between `-2048` and `2048`, compared to the standard `-32767` to `32767`.
 * The diff value is also multiplied by 16 after being clamped.
+* The initial decoder state is `diff = 0, step index = 40`
 
 The full step table is:
 
@@ -415,6 +418,9 @@ The full step table is:
 Since this is fairly complex, here is pseudocode to convert the sound data to 16-bit signed PCM:
 
 ```python
+# track_length is assumed to be the size of the audio track, in bytes
+# track_data is assumed to be the audio data, as an array of bytes
+
 # index table for 2-bit samples
 index_table_2 = [
   -1,  2,
@@ -429,6 +435,7 @@ index_table_4 = [
 
 # we don't know how long the unpacked audio is, 
 # so create an output buffer with enough space for 60 seconds of audio at 16364 Hz
+# output_buffer should be of type int16[]
 output_buffer = Array(16364 * 60)
 output_offset = 0
 
