@@ -9,7 +9,7 @@ The client first sends a POST request to `/` with the following HTTP headers:
 | `Ugm-ID`            | User's Flipnote Studio ID formatted as hex |
 | `Ugm-MAC`           | Console MAC address formatted as hex |
 | `Ugm-Region`        | [Region ID](#region-id-values) |
-| `Ugm-Language`      | [Language Code] (#language-code-values) |
+| `Ugm-Language`      | [Language Code](#language-code-values) |
 | `Ugm-Country`       | [Country Code (documented on 3dbrew)](https://3dbrew.org/wiki/Country_Code_List) |
 | `Ugm-Time`          | Console time, format `YYYY/MM/DD hh:mm:ss` |
 | `Ugm-Token`         | ServiceToken |
@@ -44,7 +44,7 @@ After the 3DS received our response, it sent a GET request with the following HT
 | `Ugm-SessionID`     | Same session ID as issued by the server |
 | `Ugm-ID`            | User's Flipnote Studio ID formatted as hex |
 | `Ugm-Region`        | [Region ID](#region-id-values) |
-| `Ugm-Language`      | [Language Code] (#language-code-values) |
+| `Ugm-Language`      | [Language Code](#language-code-values) |
 | `Ugm-Country`       | [Country Code (documented on 3dbrew)](https://3dbrew.org/wiki/Country_Code_List) |
 | `Ugm-Version`       | Flipnote Studio 3D app version |
 
