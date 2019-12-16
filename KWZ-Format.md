@@ -281,13 +281,16 @@ Represents indexes for all possible lines, but where the line's pixels are first
 ```python
 table3 = Array(6561)
 index = 0
-values = [0, 3, 7, 1, 4, 8, 2, 5, 6]
-for a = 0; a < 9; a += 1:
-  for b = 0; b < 9; b += 1:
-    for c = 0; c < 9; c += 1:
-      for d = 0; d < 9; d += 1:
-        table3[index] = ((values[a] * 9 + values[b]) * 9 + values[c]) * 9 + values[d]
-        index += 1
+for a = 0; a < 2187; a += 729:
+  for b = 0; b < 729; b += 243:
+    for c = 0; c < 243; c += 81:
+      for d = 0; d < 81; d += 27:
+        for e = 0; e < 27; e += 9:
+          for f = 0; f < 9; f += 3:
+            for g = 0; g < 3; g += 1:
+              for h = 0; h < 6561; h += 2187:
+                table3[index] = a + b + c + d + e + f + g + h
+                index += 1
 ```
 
 #### Line table
