@@ -24,9 +24,9 @@ The first 3 chars of the section magic identify the section type, and the last c
 | 0x10   | hex[10] | Root author ID | 
 | 0x1A   | hex[10] | Parent author ID | 
 | 0x24   | hex[10] | Current author ID | 
-| 0x2E   | uint16[11] | Root author name |
-| 0x44   | uint16[11] | Parent author name |
-| 0x5A   | uint16[11] | Current author name |
+| 0x2E   | wchar[11] | Root author name |
+| 0x44   | wchar[11] | Parent author name |
+| 0x5A   | wchar[11] | Current author name |
 | 0x70   | char[28] | Root filename |
 | 0x8C   | char[28] | Parent filename |
 | 0xA8   | char[28] | Current filename |
@@ -81,7 +81,7 @@ Thumbnails are 80px x 64px, with a black line at the bottom which is normally cr
 
 ## KMC (Frame Data)
 
-Starts with a CRC32 checksum followed by compressed frame data. Frames are stored in playback sequence, and split into seperate images for layer A, layer B, and layer C.
+Starts with a CRC32 checksum followed by compressed frame data. Frames are stored in playback sequence, and split into separate images for layer A, layer B, and layer C.
 
 The frame size is 320 x 240 pixels, although under normal circumstances the outer edges can't be drawn on since the app puts a border around the bottom screen.
 
@@ -91,7 +91,7 @@ Bitpacking is used to achieve minimal data size.
 
 ### Tile arrangement
 
-Tiles (shown in red) are grouped into larger tiles (shown in blue) which are 128 x 128 unless they fall off the edge of the frame. Tiles are stored in sequence from left-to-right, top to bottom.
+8x8 tiles (shown in red) are grouped into larger tiles (shown in blue) which are 128x128 unless they fall off the edge of the frame. Tiles are stored in sequence from left-to-right, top to bottom.
 
 ![](https://raw.githubusercontent.com/Flipnote-Collective/flipnote-studio-3d-docs/master/img/tile_arrangement.png)
 
@@ -265,7 +265,7 @@ Represents indexes for commonly occurring lines:
 
 #### Table 2
 
-Represents the same common lines as table 1, but their pixels are rotated one place to the left, so they have different indexes:
+Represents the same common lines as table 1, but their pixels are rotated one place to the left, so they have different offsets:
 
 ```python
 0x0000, 0x0CD0, 0x19A0, 0x0003, 0x02D9, 0x088B, 0x0051, 0x00F3, 
@@ -395,7 +395,7 @@ After the header, the audio tracks are stored in the order of BGM, SE1, SE2, SE3
 
 Sound data is mono-channel IMA ADPCM sampled at 16364Hz. That said, Nintendo's implementation differs from the norm ever so slightly (of course!), and these differences need to be accounted for in order to accurately decode audio.
 
-Typically 4-bit IMA ADPCM data is used, however in order to save filespace, the audio may switch into a 2-bit sample mode in places where the audio signal is relatively flat. The decoder will read the next sample as a 2-bit value if the previous sample was below 18, or if it is only possible to read 2 bits from the current byte (conveniently, the audio encoder avoids 4-bit samples that overlap byte boundaries).
+Typically 4-bit IMA ADPCM data is used, however in order to save space, the audio may switch into a 2-bit sample mode in places where the audio signal is relatively flat. The decoder will read the next sample as a 2-bit value if the previous sample was below 18, or if it is only possible to read 2 bits from the current byte (conveniently, the audio encoder avoids 4-bit samples that overlap byte boundaries).
 
 In addition, there are a couple of small divergences from the IMA ADPCM standard:
 * The decoder uses the standard IMA ADPCM step table, but with an extra `0` at the end. The reason for this isn't exactly clear.
