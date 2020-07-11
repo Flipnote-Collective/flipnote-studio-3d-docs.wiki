@@ -400,7 +400,7 @@ Typically 4-bit IMA ADPCM data is used, however in order to save space, the audi
 In addition, there are a couple of small divergences from the IMA ADPCM standard:
 * The decoder uses the standard IMA ADPCM step table, but with an extra `0` at the end. The reason for this isn't exactly clear.
 * The step index is clamped between `0` and `79`, compared to the standard `0` to `88`.
-* The diff is clamped to between `-2048` and `2048`, compared to the standard `-32767` to `32767`.
+* The diff is clamped to between `-2047` and `2047`, compared to the standard `-32767` to `32767`.
 * The diff value is also multiplied by 16 after being clamped.
 * The initial decoder state is `diff = 0, step index = 40`
 
@@ -479,7 +479,7 @@ for track_offset = 0; track_offset < track_length; track_offset += 1:
 
     # clamp step index and diff
     step_index = max(0, min(step_index, 79))
-    diff = max(-2048, min(diff, 2048)) * 16
+    diff = max(-2047, min(diff, 2047)) * 16
 
     output_buffer[output_offset] = diff
     output_offset +=1
