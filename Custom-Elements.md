@@ -47,6 +47,9 @@ Same as [kwselector](#kwselector), but with additional `x` and `y` attributes to
 | `text`          | Label text |
 | `color`         | Label text color |
 | `size`          | Label text size |
+| `icon_src`      | URL reference to an icon (optional) |
+| `icon_width`    | Icon width (required if `icon_src` is set) |
+| `icon_height`   | Icon height (required if `icon_src` is set) |
 
 ### kwselector
 
