@@ -44,7 +44,7 @@ Same as [kwselector](#kwselector), but with additional `x` and `y` attributes to
 | `height`        | Button height |
 | `href`          | Link |
 | `href_type`     | Optional href type value |
-| `text`          | Label text |
+| `text`          | Label text (seems to be max 63 characters) |
 | `color`         | Label text color |
 | `size`          | Label text size |
 | `icon_src`      | URL reference to an icon (optional) |
