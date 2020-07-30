@@ -336,28 +336,37 @@ This section starts contains a table of metadata for each frame. Each entry in t
 
 ### Frame Meta Entry
 
-| Type   | Details |
-|:-------|---------|
-| 4 bits | Diffing flags |
-| 4 bits | Layer A color 1 |
-| 4 bits | Layer A color 2 |
-| 4 bits | Layer B color 1 |
-| 4 bits | Layer B color 2 |
-| 4 bits | Layer C color 1 |
-| 4 bits | Layer C color 2 |
-| uint16 | Layer A size |
-| uint16 | Layer B size |
-| uint16 | Layer C size |
-| hex[10] | Frame author ID |
-| uint8 | Layer A depth |
-| uint8 | Layer B depth |
-| uint8 | Layer C depth |
-| uint8 | Sound flags |
-| uint32 | Camera flag |
+| Offset | Type   | Details |
+|:-------|:-------|---------|
+| 0x0    | uint32 | Flags   |
+| 0x4    | uint16 | Layer A size |
+| 0x6    | uint16 | Layer B size |
+| 0x8    | uint16 | Layer C size |
+| 0xA    | hex[10] | Frame author ID |
+| 0x14   | uint8  | Layer A depth |
+| 0x15   | uint8  | Layer B depth |
+| 0x16   | uint8  | Layer B depth |
+| 0x17   | uint8  | Frame sound effect flags |
+| 0x18   | uint32 | Usage flags |
 
-Layer depths range from 0 (nearest) to 6 (furthest). 
+Layer depths range from `0` (nearest) to `6` (furthest).
+The camera flag is usually `0`, but will be `0x0007` if the frame uses a photo.
 
-The camera flag is usually 0, but will be 0x0007 if the frame uses a photo.
+### Frame Flags
+
+| Mask          | Details |
+|:--------------|:--------|
+| `flags & 0xF` | Paper color index |
+| `(flags >> 4) & 0x1` | Layer A diffing flag |
+| `(flags >> 5) & 0x1` | Layer B diffing flag |
+| `(flags >> 6) & 0x1` | Layer C diffing flag |
+| `(flags >> 7) & 0x1` | Is frame based on prev frame |
+| `(flags >> 8) & 0xF`  | Layer A first color index |
+| `(flags >> 12) & 0xF` | Layer A second color index |
+| `(flags >> 16) & 0xF` | Layer B first color index |
+| `(flags >> 20) & 0xF` | Layer B second color index |
+| `(flags >> 24) & 0xF` | Layer C first color index |
+| `(flags >> 28) & 0xF` | Layer C second color index |
 
 Diffing flags are stored in the order of Layer A, layer B, layer C starting from the lowest bit. The bit will be set to `0` if the layer is based on the same layer from the previous frame.
 
@@ -367,13 +376,22 @@ Each color is stored as a palette index.
 
 | Index | Name	 | HEX color |
 |:------|:-------|:----------|
-| 0	| white	 | #ffffff   |
-| 1     | black  | #141414   |
-| 2     | red    | #ff1717   |
-| 3     | yellow | #ffe600   |
-| 4     | green  | #008232   |
-| 5     | blue   | #06aeff   |
-| 6     | transparent (paper only)   | - |
+| `0`	| white	 | #ffffff   |
+| `1`   | black  | #141414   |
+| `2`   | red    | #ff1717   |
+| `3`   | yellow | #ffe600   |
+| `4`   | green  | #008232   |
+| `5`   | blue   | #06aeff   |
+| `6`   | transparent (paper only)   | - |
+
+### Sound Effect Flags
+
+| Mask                       | Details |
+|:---------------------------|:--------|
+| `(soundFlags & 0x1) !== 0` | SE1     |
+| `(soundFlags & 0x2) !== 0` | SE2     |
+| `(soundFlags & 0x4) !== 0` | SE3     |
+| `(soundFlags & 0x8) !== 0` | SE4     |
 
 ## KSN (Sound Data)
 
@@ -383,10 +401,10 @@ Each color is stored as a palette index.
 |:-------|:------------|
 | uint32 | [Flipnote speed](#flipnote-playback-speeds) when recorded |
 | uint32 | BGM size |
-| uint32 | Sound effect 1 (A) size |
-| uint32 | Sound effect 2 (X) size |
-| uint32 | Sound effect 3 (Y) size |
-| uint32 | Sound effect 4 (up) size |
+| uint32 | SE1 (A) size |
+| uint32 | SE2 (X) size |
+| uint32 | SE3 (Y) size |
+| uint32 | SE4 (up) size |
 | uint32 | CRC32 checksum of the audio tracks |
 
 After the header, the audio tracks are stored in the order of BGM, SE1, SE2, SE3, and SE4. 
