@@ -42,21 +42,23 @@ Author names are null-padded UTF-16 LE strings, author IDs are usually displayed
  
 Filenames are base32-encoded using a custom character sequence of `cwmfjordvegbalksnthpyxquiz012345`. The decoded filename can be unpacked to get the author ID, creation timestamp and modified timestamp.
 
-### Layer visibility flags
-
-| Bit index (0 = lowest) | Details |
-|:--|:------------------|
-| 0 | Layer A invisible |
-| 1 | Layer B invisible |
-| 2 | Layer C invisible |
-
 ### KFH flags
 
-| Bit index (0 = lowest) | Details |
+| Bitmask | Details |
 |:----------|:--------|
-| 0 | Lock flag |
-| 1 | Loop playback flag |
-| 4 | Toolset flag |
+| `flags & 0x1` | Lock flag |
+| `flags & 0x2` | Loop playback flag |
+| `flags & 0x4` | Toolset flag |
+| `flags & 0x10` | Uses 3D? Unsure |
+| `flags & 0x20` | Unsure, seems to be used in a handful of DSi gallery conversions |
+
+### Layer visibility flags
+
+| Bitmask | Details |
+|:--|:------------------|
+| `flags & 0x1` | Layer A invisible |
+| `flags & 0x2` | Layer B invisible |
+| `flags & 0x4` | Layer C invisible |
 
 ### Flipnote Playback Speeds:
 
@@ -338,7 +340,7 @@ This section starts contains a table of metadata for each frame. Each entry in t
 
 | Offset | Type   | Details |
 |:-------|:-------|---------|
-| 0x0    | uint32 | Flags   |
+| 0x0    | uint32 | Flags |
 | 0x4    | uint16 | Layer A size |
 | 0x6    | uint16 | Layer B size |
 | 0x8    | uint16 | Layer C size |
@@ -346,8 +348,9 @@ This section starts contains a table of metadata for each frame. Each entry in t
 | 0x14   | uint8  | Layer A depth |
 | 0x15   | uint8  | Layer B depth |
 | 0x16   | uint8  | Layer B depth |
-| 0x17   | uint8  | Frame sound effect flags |
-| 0x18   | uint32 | Usage flags |
+| 0x17   | uint8  | Sound effect flags |
+| 0x18   | uint16  | Unknown, usually 0 |
+| 0x1A   | uint16 | Camera flags |
 
 Layer depths range from `0` (nearest) to `6` (furthest).
 The camera flag is usually `0`, but will be `0x0007` if the frame uses a photo.
@@ -388,10 +391,18 @@ Each color is stored as a palette index.
 
 | Mask                       | Details |
 |:---------------------------|:--------|
-| `(soundFlags & 0x1) !== 0` | SE1     |
-| `(soundFlags & 0x2) !== 0` | SE2     |
-| `(soundFlags & 0x4) !== 0` | SE3     |
-| `(soundFlags & 0x8) !== 0` | SE4     |
+| `(soundFlags & 0x1) !== 0` | Is SE1 used on this frame |
+| `(soundFlags & 0x2) !== 0` | Is SE2 used on this frame |
+| `(soundFlags & 0x4) !== 0` | Is SE3 used on this frame |
+| `(soundFlags & 0x8) !== 0` | Is SE4 used on this frame |
+
+### Camera Flags
+
+| Mask                       | Details |
+|:---------------------------|:--------|
+| `(cameraFlags & 0x1) !== 0` | Layer A includes a photo |
+| `(cameraFlags & 0x2) !== 0` | Layer B includes a photo |
+| `(cameraFlags & 0x4) !== 0` | Layer C includes a photo |
 
 ## KSN (Sound Data)
 
