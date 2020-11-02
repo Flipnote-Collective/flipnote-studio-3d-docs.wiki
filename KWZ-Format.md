@@ -49,8 +49,7 @@ Filenames are base32-encoded using a custom character sequence of `cwmfjordvegba
 | `flags & 0x1` | Lock flag |
 | `flags & 0x2` | Loop playback flag |
 | `flags & 0x4` | Toolset flag |
-| `flags & 0x10` | Uses 3D? Unsure |
-| `flags & 0x20` | Unsure, seems to be used in a handful of DSi gallery conversions |
+| `flags & 0x10` | Unsure, possibly indicates something with layer depth? |
 
 ### Layer visibility flags
 
