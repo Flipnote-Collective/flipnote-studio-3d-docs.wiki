@@ -428,9 +428,9 @@ Typically 4-bit IMA ADPCM data is used, however in order to save space, the audi
 In addition, there are a couple of small divergences from the IMA ADPCM standard:
 * The decoder uses the standard IMA ADPCM step table, but with an extra `0` at the end. The reason for this isn't exactly clear.
 * The step index is clamped between `0` and `79`, compared to the standard `0` to `88`.
-* The diff is clamped to between `-2047` and `2047`, compared to the standard `-32767` to `32767`.
-* The diff value is also multiplied by 16 after being clamped.
-* The initial decoder state is `diff = 0, step index = 40`
+* The diff is clamped in the 12-bit range (between `-2048` and `2047`), compared to the standard 16-bit range (`-32767` to `32767`).
+* The diff value is scaled to the 16-bit range by multiplying by 16 after being clamped.
+* The initial decoder state is `diff = 0, step index = 40`. **This is actually a bug in Nintendo's own implementation**, use `step index = 0` for clearer sounding (but not console-accurate) audio.
 
 The full step table is:
 
@@ -464,7 +464,7 @@ index_table_4 = [
   -1, -1, -1, -1, 2, 4, 6, 8,
 ]
 
-# we don't know how long the unpacked audio is, 
+# we don't know how long the unpacked audio is going to b, 
 # so create an output buffer with enough space for 60 seconds of audio at 16364 Hz
 # output_buffer should be of type int16[]
 output_buffer = Array(16364 * 60)
@@ -473,6 +473,7 @@ output_offset = 0
 # initial decoder state:
 prev_diff = 0
 prev_step_index = 40
+# the app's initial decoder state is actually buggy, so for cleaner audio, using prev_step_index = 0 is recommended instead
 
 for track_offset = 0; track_offset < track_length; track_offset += 1:
   byte = track_buffer[track_offset]
@@ -507,7 +508,7 @@ for track_offset = 0; track_offset < track_length; track_offset += 1:
 
     # clamp step index and diff
     step_index = max(0, min(step_index, 79))
-    diff = max(-2047, min(diff, 2047)) * 16
+    diff = max(-2048, min(diff, 2047)) * 16
 
     output_buffer[output_offset] = diff
     output_offset +=1
