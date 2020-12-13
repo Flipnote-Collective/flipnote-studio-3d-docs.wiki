@@ -87,7 +87,7 @@ Thumbnails are 80px x 64px, with a black line at the bottom which is normally cr
 | 0x0    | uint32 | CRC32 checksum |
 | 0x4    | - | Frame data | 
 
-Frames are stored in playback sequence, and split into separate images for layer A, layer B, and layer C. Layer images is 320 x 240 pixels, although under normal circumstances the outer edges can't be drawn on since the app puts a border around the bottom screen.
+Frames are stored in playback sequence, and split into separate images for layer A, layer B, and layer C. Layer images are 320 pixels high and 240 pixels wide, although under normal circumstances the outer edges can't be drawn on since the app puts a border around the bottom screen.
 
 The data for each layer is compressed individually; to get the compressed size for a given frame layer (and this calculate the offsets for any given frame) you need to first parse the [KMI](#kmi-section).
 
