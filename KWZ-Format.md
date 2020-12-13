@@ -305,15 +305,15 @@ Contains every possible combination of pixels for an 8-pixel line. This can be g
 ```c
 // the line table is a 2d array of size [6561][8]
 uint8 lineTable[6561][8];
-index = 0
-for (int a = 0; a < 3; a++)
-for (int b = 0; b < 3; b++)
-for (int c = 0; c < 3; c++)
-for (int d = 0; d < 3; d++)
-for (int e = 0; e < 3; e++)
-for (int f = 0; f < 3; f++)
-for (int g = 0; g < 3; g++)
-for (int h = 0; h < 3; h++)
+int index = 0;
+for (uint8 a = 0; a < 3; a++)
+for (uint8 b = 0; b < 3; b++)
+for (uint8 c = 0; c < 3; c++)
+for (uint8 d = 0; d < 3; d++)
+for (uint8 e = 0; e < 3; e++)
+for (uint8 f = 0; f < 3; f++)
+for (uint8 g = 0; g < 3; g++)
+for (uint8 h = 0; h < 3; h++)
 {
 	lineTable[index] = [b, a, d, c, f, e, h, g];
 	index += 1;
@@ -326,15 +326,15 @@ Contains every possible combination of pixels for an 8-pixel line, in the same o
 
 ```c
 uint8 shiftedLineTable[6561][8];
-index = 0
-for (int a = 0; a < 3; a++)
-for (int b = 0; b < 3; b++)
-for (int c = 0; c < 3; c++)
-for (int d = 0; d < 3; d++)
-for (int e = 0; e < 3; e++)
-for (int f = 0; f < 3; f++)
-for (int g = 0; g < 3; g++)
-for (int h = 0; h < 3; h++)
+int index = 0;
+for (uint8 a = 0; a < 3; a++)
+for (uint8 b = 0; b < 3; b++)
+for (uint8 c = 0; c < 3; c++)
+for (uint8 d = 0; d < 3; d++)
+for (uint8 e = 0; e < 3; e++)
+for (uint8 f = 0; f < 3; f++)
+for (uint8 g = 0; g < 3; g++)
+for (uint8 h = 0; h < 3; h++)
 {
 	shiftedLineTable[index] = [a, d, c, f, e, h, g, b];
 	index += 1;
@@ -347,10 +347,10 @@ Represents [line table](#line-table) indices for commonly occurring lines.
 
 ```python
 uint16 commonLineIndexTable[32] = [
-0x0000, 0x0CD0, 0x19A0, 0x02D9, 0x088B, 0x0051, 0x00F3, 0x0009,
-0x001B, 0x0001, 0x0003, 0x05B2, 0x1116, 0x00A2, 0x01E6, 0x0012,
-0x0036, 0x0002, 0x0006, 0x0B64, 0x08DC, 0x0144, 0x00FC, 0x0024,
-0x001C, 0x0004, 0x0334, 0x099C, 0x0668, 0x1338, 0x1004, 0x166C
+  0x0000, 0x0CD0, 0x19A0, 0x02D9, 0x088B, 0x0051, 0x00F3, 0x0009,
+  0x001B, 0x0001, 0x0003, 0x05B2, 0x1116, 0x00A2, 0x01E6, 0x0012,
+  0x0036, 0x0002, 0x0006, 0x0B64, 0x08DC, 0x0144, 0x00FC, 0x0024,
+  0x001C, 0x0004, 0x0334, 0x099C, 0x0668, 0x1338, 0x1004, 0x166C
 ];
 ```
 
@@ -360,10 +360,10 @@ Represents [line table](#line-table) indices for commonly occurring lines, but w
 
 ```python
 uint16 commonShiftedLineIndexTable[32] = [
-0x0000, 0x0CD0, 0x19A0, 0x0003, 0x02D9, 0x088B, 0x0051, 0x00F3, 
-0x0009, 0x001B, 0x0001, 0x0006, 0x05B2, 0x1116, 0x00A2, 0x01E6, 
-0x0012, 0x0036, 0x0002, 0x02DC, 0x0B64, 0x08DC, 0x0144, 0x00FC, 
-0x0024, 0x001C, 0x099C, 0x0334, 0x1338, 0x0668, 0x166C, 0x1004
+  0x0000, 0x0CD0, 0x19A0, 0x0003, 0x02D9, 0x088B, 0x0051, 0x00F3, 
+  0x0009, 0x001B, 0x0001, 0x0006, 0x05B2, 0x1116, 0x00A2, 0x01E6, 
+  0x0012, 0x0036, 0x0002, 0x02DC, 0x0B64, 0x08DC, 0x0144, 0x00FC, 
+  0x0024, 0x001C, 0x099C, 0x0334, 0x1338, 0x0668, 0x166C, 0x1004
 ];
 ```
 
