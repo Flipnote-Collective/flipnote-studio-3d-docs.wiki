@@ -306,14 +306,14 @@ Contains every possible combination of pixels for an 8-pixel line. This can be g
 // the line table is a 2d array of size [6561][8]
 uint8 lineTable[6561][8];
 index = 0
-for a = 0; a < 3; a += 1
-for b = 0; b < 3; b += 1
-for c = 0; c < 3; c += 1
-for d = 0; d < 3; d += 1
-for e = 0; e < 3; e += 1
-for f = 0; f < 3; f += 1
-for g = 0; g < 3; g += 1
-for h = 0; h < 3; h += 1
+for (int a = 0; a < 3; a++)
+for (int b = 0; b < 3; b++)
+for (int c = 0; c < 3; c++)
+for (int d = 0; d < 3; d++)
+for (int e = 0; e < 3; e++)
+for (int f = 0; f < 3; f++)
+for (int g = 0; g < 3; g++)
+for (int h = 0; h < 3; h++)
 {
 	lineTable[index] = [b, a, d, c, f, e, h, g];
 	index += 1;
@@ -327,14 +327,14 @@ Contains every possible combination of pixels for an 8-pixel line, in the same o
 ```c
 uint8 shiftedLineTable[6561][8];
 index = 0
-for a = 0; a < 3; a += 1
-for b = 0; b < 3; b += 1
-for c = 0; c < 3; c += 1
-for d = 0; d < 3; d += 1
-for e = 0; e < 3; e += 1
-for f = 0; f < 3; f += 1
-for g = 0; g < 3; g += 1
-for h = 0; h < 3; h += 1
+for (int a = 0; a < 3; a++)
+for (int b = 0; b < 3; b++)
+for (int c = 0; c < 3; c++)
+for (int d = 0; d < 3; d++)
+for (int e = 0; e < 3; e++)
+for (int f = 0; f < 3; f++)
+for (int g = 0; g < 3; g++)
+for (int h = 0; h < 3; h++)
 {
 	shiftedLineTable[index] = [a, d, c, f, e, h, g, b];
 	index += 1;
