@@ -133,7 +133,7 @@ uint16 bitValue = 0;
 int bitIndex = 0;
 
 int readBits(int numBits) {
-  if (bitIndex + num > 16) {
+  if (bitIndex + numBits > 16) {
     // readUint16() would read an uint16 from the compressed layer buffer, 
     // then increment the layer buffer pointer by 2
     uint16 nextBits = readUint16();
@@ -141,8 +141,8 @@ int readBits(int numBits) {
     bitIndex -= 16;
   }
   int result = bitValue & ((1 << numBits) - 1);
-  bitValue >>= num;
-  bitIndex += num;
+  bitValue >>= numBits;
+  bitIndex += numBits;
   return result;
 }
 ```
