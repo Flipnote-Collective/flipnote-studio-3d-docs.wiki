@@ -463,7 +463,7 @@ Typically 4-bit IMA ADPCM data is used, however in order to save space, the audi
 
 In addition, there are a couple of small divergences from the IMA ADPCM standard:
 * The step index is clamped between `0` and `79`, compared to the standard `0` to `88`.
-* The diff is clamped in the 12-bit range (between `-2048` and `2047`), compared to the standard 16-bit range (`-32767` to `32767`).
+* The diff is clamped in the 12-bit range (between `-2048` and `2047`), compared to the standard 16-bit range (`-32768` to `32767`).
 * The diff value is scaled to the 16-bit range by multiplying by 16 after being clamped.
 * The initial decoder state is `diff = 0, step index = 40`. **This is actually a bug in Nintendo's own implementation**, use `step index = 0` for clearer sounding (but not console-accurate) audio.
 
@@ -499,7 +499,7 @@ index_table_4 = [
   -1, -1, -1, -1, 2, 4, 6, 8,
 ]
 
-# we don't know how long the unpacked audio is going to b, 
+# we don't know how long the unpacked audio is going to be, 
 # so create an output buffer with enough space for 60 seconds of audio at 16364 Hz
 # output_buffer should be of type int16[]
 output_buffer = Array(16364 * 60)
