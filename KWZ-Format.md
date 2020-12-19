@@ -40,7 +40,9 @@ Timestamps are stored as the number of seconds since midnight 1 Jan 2000.
 
 Author names are null-padded UTF-16 LE strings. Author IDs are usually formatted as lowercase hex strings with dashes like `xxxx-xxxx-xxxx-xxxxxx`. The last byte of an author ID seems to always be null, and isn't included as part of the string.
  
-Filenames are base32-encoded using a custom alphabet sequence `cwmfjordvegbalksnthpyxquiz012345`. The decoded filename can be unpacked to get the author ID, creation timestamp and modified timestamp.
+Filenames are base32-encoded using a custom alphabet sequence `cwmfjordvegbalksnthpyxquiz012345`. The decoded filename can be unpacked to get the author ID, creation timestamp and modified timestamp. 
+
+If you're dealing with [DSi Library notes](#nintendo-dsi-library-conversions), bear in mind there's some weird quirks with the metadata in them that you may need to handle.
 
 ### KFH flags
 
@@ -553,7 +555,15 @@ for track_offset = 0; track_offset < track_length; track_offset += 1:
     prev_diff = diff
 ```
 
-## Notes
+## Extras
+
+### Nintendo DSi Library Conversions
+
+The Nintendo DSi Library was a section of Flipnote Studio 3D's online services where users could view works from the DSiWare version of Flipnote Studio that had originally been uploaded to Flipnote Hatena. These notes have been converted from the [PPM format](https://github.com/Flipnote-Collective/flipnote-studio-docs/wiki/PPM-format) to KWZ by Nintendo. Unfortunately, their converter was a bit buggy, so there's a few quirks in these notes:
+
+- Sometimes audio track data sounds extremely corrupted, even when the notes is played on a 3DS. Unfortunately we haven't discovered the reason for this, nor do we know if the original audio for these notes can ever be recovered.
+- Filenames stored in the KFH section may be a packed PPM filename instead of a valid KWZ one. This only happens in about 1/3 of the notes seen.
+- The first byte of the FSIDs stored in the KFH section is usually `00` or `10`. The rest of the ID is the PPM FSID stored in reverse byte order. e.g the DSi FSID `13209B805109B9B8` would be `00B8B90951809B201300` or `10B8B90951809B201300`.
 
 ### Comments
 
