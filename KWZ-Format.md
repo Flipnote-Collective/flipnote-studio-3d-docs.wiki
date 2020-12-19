@@ -21,9 +21,9 @@ The first 3 chars of the section magic identify the section type, and the last c
 | 0x4    | uint32 | Creation timestamp |
 | 0x8    | uint32 | Last edit timestamp |
 | 0xC    | uint32 | App version? - seen as `0`, `1` or `3` so far |
-| 0x10   | hex[10] | Root author ID | 
-| 0x1A   | hex[10] | Parent author ID | 
-| 0x24   | hex[10] | Current author ID | 
+| 0x10   | byte[10] | Root author ID | 
+| 0x1A   | byte[10] | Parent author ID | 
+| 0x24   | byte[10] | Current author ID | 
 | 0x2E   | wchar[11] | Root author name |
 | 0x44   | wchar[11] | Parent author name |
 | 0x5A   | wchar[11] | Current author name |
@@ -38,7 +38,7 @@ The first 3 chars of the section magic identify the section type, and the last c
 
 Timestamps are stored as the number of seconds since midnight 1 Jan 2000. 
 
-Author names are null-padded UTF-16 LE strings, author IDs are usually displayed with dashes like `xxxx-xxxx-xxxx-xxxxxx` (using lowercase hex).
+Author names are null-padded UTF-16 LE strings. Author IDs are usually formatted as lowercase hex strings with dashes like `xxxx-xxxx-xxxx-xxxxxx`. The last byte of an author ID seems to always be null, and isn't included as part of the string.
  
 Filenames are base32-encoded using a custom alphabet sequence `cwmfjordvegbalksnthpyxquiz012345`. The decoded filename can be unpacked to get the author ID, creation timestamp and modified timestamp.
 
