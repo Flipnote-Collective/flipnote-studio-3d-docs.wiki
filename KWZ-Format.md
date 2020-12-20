@@ -384,7 +384,7 @@ This section starts contains a table of metadata for each animation frame. Each 
 | 0xA    | hex[10] | Frame author ID |
 | 0x14   | uint8  | Layer A depth |
 | 0x15   | uint8  | Layer B depth |
-| 0x16   | uint8  | Layer B depth |
+| 0x16   | uint8  | Layer C depth |
 | 0x17   | uint8  | Sound effect flags |
 | 0x18   | uint16  | Unknown, usually 0 |
 | 0x1A   | uint16 | Camera flags |
