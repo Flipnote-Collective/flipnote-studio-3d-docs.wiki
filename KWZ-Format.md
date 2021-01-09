@@ -563,7 +563,7 @@ The Nintendo DSi Library was a section of Flipnote Studio 3D's online services w
 
 - Sometimes audio track data sounds extremely corrupted, even when the notes is played on a 3DS. Unfortunately we haven't discovered the reason for this, nor do we know if the original audio for these notes can ever be recovered.
 - Filenames stored in the KFH section may be a packed PPM filename instead of a valid KWZ one. This only happens in about 1/3 of the notes seen.
-- The first byte of the FSIDs stored in the KFH section is usually `00` or `10`. The rest of the ID is the PPM FSID stored in reverse byte order. e.g the DSi FSID `13209B805109B9B8` would be `00B8B90951809B201300` or `10B8B90951809B201300`.
+- The first byte of the FSIDs stored in the KFH section will always be either `00`, `10`, `12` or `14`. The rest of the ID is the PPM FSID stored in reverse byte order. e.g the DSi FSID `13209B805109B9B8` would become something like `00B8B90951809B201300`.
 
 ### Comments
 
