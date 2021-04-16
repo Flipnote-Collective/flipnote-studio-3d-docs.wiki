@@ -463,7 +463,7 @@ Sound data is mono-channel IMA ADPCM sampled at 16364Hz. That said, Nintendo's i
 
 Typically 4-bit IMA ADPCM data is used, however in order to save space, the audio may switch into a 2-bit sample mode in places where the audio signal is relatively flat. The decoder will read the next sample as a 2-bit value if the previous sample was below 18, or if it is only possible to read 2 bits from the current byte (conveniently, the audio encoder avoids 4-bit samples that overlap two bytes).
 
-In addition, there are a couple of small divergences from the IMA ADPCM standard:
+In addition, there are a couple of small divergences from the [IMA ADPCM standard](http://www.cs.columbia.edu/~hgs/audio/dvi/IMA_ADPCM.pdf):
 * The step index is clamped between `0` and `79`, compared to the standard `0` to `88`.
 * The diff is clamped in the 12-bit range (between `-2048` and `2047`), compared to the standard 16-bit range (`-32768` to `32767`).
 * The diff value is scaled to the 16-bit range by multiplying by 16 after being clamped.
@@ -502,57 +502,60 @@ index_table_4 = [
 ]
 
 # we don't know how long the unpacked audio is going to be, 
-# so create an output buffer with enough space for 60 seconds of audio at 16364 Hz
+# so create an output buffer with enough space for 
+# 60 seconds of audio with a sample rate of 16364 Hz
 # output_buffer should be of type int16[]
 output_buffer = Array(16364 * 60)
 output_offset = 0
 
 # initial decoder state:
-prev_diff = 0
-prev_step_index = 40
-# the app's initial decoder state is actually buggy, so for cleaner audio, using prev_step_index = 0 is recommended instead
+# note that these variables must be at least signed 16 bit if it's necessary to specify
+sample = 0
+step = 0
+diff = 0
+step_index = 40  # bug, change to 0 for more accurate sound
+predictor = 0
 
 for track_offset = 0; track_offset < track_length; track_offset += 1:
   byte = track_buffer[track_offset]
   bit_pos = 0
   while bit_pos < 8:
-    if prev_step_index < 18 or bit_pos == 6:
+    if prev_step_index < 18 or bit_pos > 4:
       # read 2-bit sample
-      sample = (byte >> bit_pos) & 0x3
+      sample = byte & 0x3
       # get diff
-      step = step_table[prev_step_index];
+      step = step_table[prev_step_index]
       diff = step >> 3
       if sample & 1: diff += step
       if sample & 2: diff = -diff
-      diff = prev_diff + diff
+      predictor += diff
       # get step index
-      step_index = prev_step_index + index_table_2[sample]
+      step_index = index_table_2[sample]
+      byte >>= 2
       bit_pos += 2
     else:
       # read 4-bit sample
-      sample = (byte >> bit_pos) & 0xF
+      sample = byte & 0xF
       # get diff
       step = step_table[prev_step_index];
       diff = step >> 3
-      if sample & 4: diff += step
-      if sample & 2: diff += step >> 1
       if sample & 1: diff += step >> 2
+      if sample & 2: diff += step >> 1
+      if sample & 4: diff += step
       if sample & 8: diff = -diff
-      diff = prev_diff + diff
+      predictor += diff
       # get step index
-      step_index = prev_step_index + index_table_4[sample]
+      step_index += index_table_4[sample]
+      byte >>= 4
       bit_pos += 4
 
     # clamp step index and diff
     step_index = max(0, min(step_index, 79))
-    diff = max(-2048, min(diff, 2047)) * 16
+    predictor = max(-2048, min(diff, 2047))
 
-    output_buffer[output_offset] = diff
-    output_offset +=1
-    
-    # set prev decoder state
-    prev_step_index = step_index
-    prev_diff = diff
+    # scale to 16 bit and write to output
+    output_buffer[output_offset] = predictor * 16
+    output_offset += 1
 ```
 
 ## Extras
@@ -561,7 +564,7 @@ for track_offset = 0; track_offset < track_length; track_offset += 1:
 
 The Nintendo DSi Library was a section of Flipnote Studio 3D's online services where users could view works from the DSiWare version of Flipnote Studio that had originally been uploaded to Flipnote Hatena. These notes have been converted from the [PPM format](https://github.com/Flipnote-Collective/flipnote-studio-docs/wiki/PPM-format) to KWZ by Nintendo. Unfortunately, their converter was a bit buggy, so there's a few quirks in these notes:
 
-- Sometimes audio track data sounds extremely corrupted, even when the notes is played on a 3DS. Unfortunately we haven't discovered the reason for this, nor do we know if the original audio for these notes can ever be recovered.
+- Sometimes audio track data sounds extremely corrupted, even when the notes is played on a 3DS. This is because of an error in the conversion process where a non-zero initial step index and predictor was used in some notes. For step index the values 0 or 40 are by the most common "correct" values to return audible audio, but the correct value can be anywhere in the clipping range (0-79). The correct predictor value will vary per Flipnote, however most of the time it doesn't need to be changed for good sounding audio because the predictor value is essentially an offset of the entire track, so unless the track clips it sounds the same to the ear.
 - Filenames stored in the KFH section may be a packed PPM filename instead of a valid KWZ one. This only happens in about 1/3 of the notes seen.
 - The first byte of the FSIDs stored in the KFH section will always be either `00`, `10`, `12` or `14`. The rest of the ID is the PPM FSID stored in reverse byte order. e.g the DSi FSID `13209B805109B9B8` would become something like `00B8B90951809B201300`.
 
