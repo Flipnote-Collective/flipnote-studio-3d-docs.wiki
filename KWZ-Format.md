@@ -509,11 +509,11 @@ output_buffer = Array(16364 * 60)
 output_offset = 0
 
 # initial decoder state:
-# note that these variables must be at least signed 16 bit if it's necessary to specify
+# note: these variables must be at least signed 16 bit integers
 sample = 0
 step = 0
 diff = 0
-step_index = 40  # bug, change to 0 for more accurate sound
+step_index = 40
 predictor = 0
 
 for track_offset = 0; track_offset < track_length; track_offset += 1:
@@ -564,7 +564,7 @@ for track_offset = 0; track_offset < track_length; track_offset += 1:
 
 The Nintendo DSi Library was a section of Flipnote Studio 3D's online services where users could view works from the DSiWare version of Flipnote Studio that had originally been uploaded to Flipnote Hatena. These notes have been converted from the [PPM format](https://github.com/Flipnote-Collective/flipnote-studio-docs/wiki/PPM-format) to KWZ by Nintendo. Unfortunately, their converter was a bit buggy, so there's a few quirks in these notes:
 
-- Sometimes audio track data sounds extremely corrupted, even when the notes is played on a 3DS. This is because of an error in the conversion process where a non-zero initial step index and predictor was used in some notes. For step index the values 0 or 40 are by the most common "correct" values to return audible audio, but the correct value can be anywhere in the clipping range (0-79). The correct predictor value will vary per Flipnote, however most of the time it doesn't need to be changed for good sounding audio because the predictor value is essentially an offset of the entire track, so unless the track clips it sounds the same to the ear.
+- Sometimes audio track data sounds extremely corrupted, even when the notes is played on a 3DS. This is because of an bug in Nintendo's conversion process that requires us to use a different initial step index than the standard 0 for decoding audio tracks for some notes. The initial step index values 0 or 40 are by the most common values to produce the best audio when decoded, however anywhere in the range of 0 to 40 is possible.
 - Filenames stored in the KFH section may be a packed PPM filename instead of a valid KWZ one. This only happens in about 1/3 of the notes seen.
 - The first byte of the FSIDs stored in the KFH section will always be either `00`, `10`, `12` or `14`. The rest of the ID is the PPM FSID stored in reverse byte order. e.g the DSi FSID `13209B805109B9B8` would become something like `00B8B90951809B201300`.
 
