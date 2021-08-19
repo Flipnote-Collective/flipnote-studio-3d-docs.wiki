@@ -1,4 +1,4 @@
-The KWZ format is used to store Flipnote animations. The body of the file is structured into sections, each of which begins with an 8-byte header. The last 256 bytes of a KWZ is an SHA-256 RSA-2048 signature over the whole file.
+The KWZ format is used to store Flipnote animations. The body of the file is structured into sections, with each section beginning with an 8-byte header. The last 256 bytes of a KWZ is an SHA-256 RSA-2048 signature over the whole file.
 
 Variants of the format are also used for [folder icons](#folder-icons) and [comments](#comments).
 
@@ -564,7 +564,7 @@ for track_offset = 0; track_offset < track_length; track_offset += 1:
 
 The Nintendo DSi Library was a section of Flipnote Studio 3D's online services where users could view works from the DSiWare version of Flipnote Studio that had originally been uploaded to Flipnote Hatena. These notes have been converted from the [PPM format](https://github.com/Flipnote-Collective/flipnote-studio-docs/wiki/PPM-format) to KWZ by Nintendo. Unfortunately, their converter was a bit buggy, so there's a few quirks in these notes:
 
-- Sometimes audio track data sounds extremely corrupted, even when the notes is played on a 3DS. This is because of an bug in Nintendo's conversion process that requires us to use a different initial step index than the standard 0 for decoding audio tracks for some notes. The initial step index values 0 or 40 are by the most common values to produce the best audio when decoded, however anywhere in the range of 0 to 40 is possible.
+- Sometimes audio track data sounds extremely corrupted, even when the Flipnote is played on a 3DS. This is because of a bug in Nintendo's conversion process that requires us to use a different initial step index for decoding certain audio tracks. The initial step index values `0` or `40` are by the most common values to produce the best audio when decoded, however anywhere in the range of `0` to `79` is possible.
 - Filenames stored in the KFH section may be a packed PPM filename instead of a valid KWZ one. This only happens in about 1/3 of the notes seen.
 - The first byte of the FSIDs stored in the KFH section will always be either `00`, `10`, `12` or `14`. The rest of the ID is the PPM FSID stored in reverse byte order. e.g the DSi FSID `13209B805109B9B8` would become something like `00B8B90951809B201300`.
 
