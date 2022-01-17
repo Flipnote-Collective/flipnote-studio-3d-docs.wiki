@@ -580,4 +580,4 @@ Icons used for SD card folders are also a variant of the KWZ format, which only 
 
 The final 256 bytes of a KWZ file should consist of an SHA-256 RSA-2048 signature over the rest of the file.
 
-The DER format private key for signing a KWZ file can be found as plaintext in memory. It will begin with the bytes `30 82 04` and end with the bytes `E4 07 50`, resulting in a total of 1,218 bytes overall. Its SHA-256 checksum should match `E6892FF794E8A768C9ECC76152C4E72823514366B3A206298F5CB603D5EB797A`.
+The DER format private key for signing a KWZ file can be found as plaintext in memory or in the decompressed .code of the app. It will begin with the bytes `30 82 04` and end with the bytes `E4 07 50`, resulting in a total of 1,192 bytes overall. Its SHA-256 checksum should match `E6892FF794E8A768C9ECC76152C4E72823514366B3A206298F5CB603D5EB797A`.
