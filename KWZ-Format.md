@@ -503,9 +503,9 @@ index_table_4 = [
 
 # we don't know how long the unpacked audio is going to be, 
 # so create an output buffer with enough space for 
-# 60 seconds of audio with a sample rate of 16384 Hz
+# 60 seconds of audio with a sample rate of 16364 Hz
 # output_buffer should be of type int16[]
-output_buffer = Array(16384 * 60)
+output_buffer = Array(16364 * 60)
 output_offset = 0
 
 # initial decoder state:
