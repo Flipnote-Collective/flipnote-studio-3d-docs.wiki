@@ -467,7 +467,7 @@ In addition, there are a couple of small divergences from the [IMA ADPCM standar
 * The step index is clamped between `0` and `79`, compared to the standard `0` to `88`.
 * The diff is clamped in the 12-bit range (between `-2048` and `2047`), compared to the standard 16-bit range (`-32768` to `32767`).
 * The diff value is scaled to the 16-bit range by multiplying by 16 after being clamped.
-* The initial decoder state is `diff = 0, step index = 40`. **This is actually a bug in Nintendo's own implementation**, use `step index = 0` for clearer sounding (but not console-accurate) audio.
+* The initial decoder state is `step_index = 40`, however `step_index = 0` may result in better sounding audio depending on the flipnote. This issue is seen in a more exaggerated form in some DSi Library flipnotes, detailed below.
 
 The full step table is:
 
@@ -509,7 +509,7 @@ output_buffer = Array(16364 * 60)
 output_offset = 0
 
 # initial decoder state:
-# note: these variables must be at least signed 16 bit integers
+# note: these variables must be signed integers of at least 16 bits in size
 sample = 0
 step = 0
 diff = 0
@@ -566,7 +566,7 @@ The Nintendo DSi Library was a section of Flipnote Studio 3D's online services w
 
 - Sometimes audio track data sounds extremely distorted, even when the Flipnote is played on a 3DS. This is because of a bug in Nintendo's conversion process that requires us to use a different initial step index for decoding those audio tracks. The initial step index values `0` or `40` are by far the most common, however any value between `0` and `40` may be correct in order to produce audio tracks with the least distortion.
 - Filenames stored in the KFH section may be a packed PPM filename instead of a valid KWZ one. This only happens in about 1/3 of the notes seen.
-- The first byte of the FSIDs stored in the KFH section will always be either `00`, `10`, `12` or `14`. The rest of the ID is the PPM FSID stored in reverse byte order. e.g the DSi FSID `13209B805109B9B8` would become something like `00B8B90951809B201300`.
+- The first byte of the FSIDs stored in the KFH section will always be either `00`, `10`, `12` or `14` and the last byte will always be `00` (never displayed). The rest of the ID is the PPM FSID stored in reverse byte order. e.g the PPM FSID `13209B805109B9B8` would become something like `00B8B90951809B201300`.
 
 ### Comments
 
