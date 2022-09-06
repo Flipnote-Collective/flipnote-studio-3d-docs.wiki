@@ -389,9 +389,6 @@ This section starts contains a table of metadata for each animation frame. Each 
 | 0x18   | uint16  | Unknown, usually 0 |
 | 0x1A   | uint16 | Camera flags |
 
-Layer depths range from `0` (nearest) to `6` (furthest).
-The camera flag is usually `0`, but will be `0x0007` if the frame uses a photo.
-
 ### Frame Flags
 
 | Mask          | Details |
@@ -423,6 +420,12 @@ Each color is stored as a palette index.
 | `4`   | green  | #008232   |
 | `5`   | blue   | #06aeff   |
 | `6`   | transparent (paper only)   | - |
+
+### Layer depth
+
+Stores each layer's 3D depth - `0` for nearest, `6` for furthest. Note that layers are not necessarily stored in order of depth (layer B could be visually in front of A, or behind it). You will need to sort layers by their depth to correctly reconstruct the frame. If two layers have the same depth then the A, B, C order takes precedent.
+
+When stereoscopic 3D is enabled, layers are shifted to the left for the left-eye image and to the right for the right-eye image. The number of pixels to shift by is simply the depth value. So to e.g. get the left-eye image for a layer with a depth value of `6`, you just have to shift all of its pixels by 6 places to the left. To control the intensity of the 3D effect, the layer's depth value is multiplied with the value of the 3DS' depth slider, which starts at `0` for no 3D, and ends at `1` for full 3D.
 
 ### Sound Effect Flags
 
