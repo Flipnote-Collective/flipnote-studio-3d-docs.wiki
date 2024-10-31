@@ -2,6 +2,8 @@ The KWZ format is used to store Flipnote animations. The body of the file is str
 
 Variants of the format are also used for [folder icons](#folder-icons) and [comments](#comments).
 
+"KWZ" is an abbreviation of the archaic Japanese word for frog, *kawazu* (かわず), which in modern times has been replaced with *kaeru* (カエル or 蛙).
+
 ### Section Headers
 
 | Type    | Details |
