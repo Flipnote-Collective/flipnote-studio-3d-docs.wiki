@@ -15,6 +15,8 @@ The first 3 chars of the section magic identify the section type, and the last c
 
 # Sections
 
+Offsets are relative to the end of the section header.
+
 ## KFH (File Header)
 
 | Offset | Type   | Details |
@@ -22,7 +24,7 @@ The first 3 chars of the section magic identify the section type, and the last c
 | 0x0    | uint32 | CRC32 checksum |
 | 0x4    | uint32 | Creation timestamp |
 | 0x8    | uint32 | Last edit timestamp |
-| 0xC    | uint32 | App version? - seen as `0`, `1` or `3` so far |
+| 0xC    | uint32 | Unsure, possibly some kind of edit counter |
 | 0x10   | byte[10] | Root author ID | 
 | 0x1A   | byte[10] | Parent author ID | 
 | 0x24   | byte[10] | Current author ID | 
@@ -53,7 +55,9 @@ If you're dealing with [DSi Library notes](#nintendo-dsi-library-conversions), b
 | `flags & 0x1` | Lock flag |
 | `flags & 0x2` | Loop playback flag |
 | `flags & 0x4` | Toolset flag |
-| `flags & 0x10` | Unsure, possibly indicates something with layer depth? |
+| `flags & 0x10` | Flipnote uses 3D effects (i.e. it was saved while the console's 3D slider was on) |
+
+No other bits seem to be used
 
 ### Layer visibility flags
 
@@ -62,6 +66,8 @@ If you're dealing with [DSi Library notes](#nintendo-dsi-library-conversions), b
 | `flags & 0x1` | Layer A invisible |
 | `flags & 0x2` | Layer B invisible |
 | `flags & 0x4` | Layer C invisible |
+
+No other bits seem to be used
 
 ### Flipnote Playback Speeds:
 
@@ -82,7 +88,7 @@ If you're dealing with [DSi Library notes](#nintendo-dsi-library-conversions), b
 ## KTN (Thumbnail)
 
 This section starts with a CRC32 checksum followed by the Flipnote's thumbnail stored as JPEG image data. 
-Thumbnails are 80px x 64px, with a black line at the bottom which is normally cropped out when displayed.
+Thumbnails are 80px x 64px, but only the top 80px x 60px is displayed in the app. 
 
 ## KMC (Frame Data)
 
@@ -93,7 +99,7 @@ Thumbnails are 80px x 64px, with a black line at the bottom which is normally cr
 
 Frames are stored in playback sequence, and split into separate images for layer A, layer B, and layer C. Layer images are 320 pixels high and 240 pixels wide, although under normal circumstances the outer edges can't be drawn on since the app puts a border around the bottom screen.
 
-The data for each layer is compressed individually; to get the compressed size for a given frame layer (and this calculate the offsets for any given frame) you need to first parse the [KMI](#kmi-section).
+The data for each layer is compressed individually; to get the compressed size for a given frame layer (and thus calculate the offsets for any given frame) you need to first parse the [KMI](#kmi-section).
 
 Layers are divided into 1200 tiles that are 8 pixels high and 8 pixels wide. Every horizontal line in a tile ultimately references a [line table](#line-table) index. The line table contains every possible combination of pixels for a line. 
 
@@ -134,9 +140,9 @@ For reference, here is a pseudocode implementation of a generic readBits() funct
 ```c
 // these should only be reset whenever you start reading a new layer
 uint16 bitValue = 0;
-int bitIndex = 0;
+uint8 bitIndex = 0;
 
-int readBits(int numBits) {
+uint16 readBits(int numBits) {
   if (bitIndex + numBits > 16) {
     // readUint16() would read an uint16 from the compressed layer buffer, 
     // then increment the layer buffer pointer by 2
@@ -144,7 +150,7 @@ int readBits(int numBits) {
     bitValue |= nextBits << (16 - bitIndex);
     bitIndex -= 16;
   }
-  int result = bitValue & ((1 << numBits) - 1);
+  uint16 result = bitValue & ((1 << numBits) - 1);
   bitValue >>= numBits;
   bitIndex += numBits;
   return result;
@@ -158,7 +164,7 @@ Each tile starts with a 3-bit value which gives the type of compression it uses.
 
 Pseudocode:
 ```c
-int tileType = readBits(3);
+uint16 tileType = readBits(3);
 ```
 
 
@@ -168,7 +174,7 @@ All lines are the same and use one of the commonly occurring line indexes define
 
 Pseudocode:
 ```c
-int lineIndex = commonLineIndexTable[readBits(5)];
+uint16 lineIndex = commonLineIndexTable[readBits(5)];
 uint8 a[8] = lineTable[lineIndex];
 uint8 tile[8][8] = [a, a, a, a, a, a, a, a];
 ```
@@ -179,7 +185,7 @@ Same as type 0, but instead a 13-bit value gives the [line table](#line-table) i
 
 Pseudocode:
 ```c
-int lineIndex = readBits(13);
+uint16 lineIndex = readBits(13);
 uint8 a[8] = lineTable[lineIndex];
 uint8 tile[8][8] = [a, a, a, a, a, a, a, a];
 ```
@@ -194,9 +200,9 @@ This tile type is most commonly used for dithering patterns created with the pai
 
 Pseudocode:
 ```c
-index = readBits(5);
-int lineIndexA = commonLineIndexTable[index];
-int lineIndexB = commonShiftedLineIndexTable[index];
+uint16 index = readBits(5);
+uint16 lineIndexA = commonLineIndexTable[index];
+uint16 lineIndexB = commonShiftedLineIndexTable[index];
 uint8 a[8] = lineTable[lineIndexA];
 uint8 b[8] = lineTable[lineIndexB];
 uint8 tile[8][8] = [a, b, a, b, a, b, a, b];
@@ -208,8 +214,8 @@ Same as type 3, except a 13-bit value is used. Odd lines use the regular [line t
 
 Pseudocode:
 ```c
-int lineIndexA = readBits(13);
-int lineIndexB = shiftedLineTable[lineIndexA];
+uint16 lineIndexA = readBits(13);
+uint16 lineIndexB = shiftedLineTable[lineIndexA];
 uint8 a[8] = lineTable[lineIndexA];
 uint8 b[8] = lineTable[lineIndexB];
 uint8 tile[8][8] = [a, b, a, b, a, b, a, b];
@@ -224,7 +230,7 @@ Pseudocode:
 uint8 flags = readBits(8);
 for (int mask = 1; mask < 0xFF; mask <<= 1)
 {
-  int lineIndex;
+  uint16 lineIndex;
   if (flags & mask)
     lineIndex = commonLineIndexTable[readBits(5)];
   else
@@ -263,8 +269,8 @@ Pseudocode:
 uint8 pattern = readBits(2);
 uint8 isCommon = readBits(1);
 
-int lineIndexA;
-int lineIndexB;
+uint16 lineIndexA;
+uint16 lineIndexB;
 
 if (isCommon == 1)
 {
