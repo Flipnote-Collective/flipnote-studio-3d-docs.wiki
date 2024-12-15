@@ -95,7 +95,7 @@ Thumbnails are 80px x 64px, but only the top 80px x 60px is displayed in the app
 | Offset | Type   | Details |
 |:-------|:-------|:--------|
 | 0x0    | uint32 | CRC32 checksum |
-| 0x4    | - | Frame data | 
+| 0x4    | - | Frame data |
 
 Frames are stored in playback sequence, and split into separate images for layer A, layer B, and layer C. Layer images are 320 pixels high and 240 pixels wide, although under normal circumstances the outer edges can't be drawn on since the app puts a border around the bottom screen.
 
@@ -569,6 +569,12 @@ for track_offset = 0; track_offset < track_length; track_offset += 1:
     output_offset += 1
 ```
 
+## RSA Signature
+
+The final 256 bytes of a KWZ file should consist of an SHA-256 RSA-2048 signature over the rest of the file.
+
+The DER format private key for signing a KWZ file can be found as plaintext in memory or in the decompressed .code of the app. It will begin with the bytes `30 82 04` and end with the bytes `E4 07 50`, resulting in a total of 1,192 bytes overall. Its SHA-256 checksum should match `E6892FF794E8A768C9ECC76152C4E72823514366B3A206298F5CB603D5EB797A`.
+
 ## Extras
 
 ### Nintendo DSi Library Conversions
@@ -586,9 +592,3 @@ Hand-written comments on Flipnote Gallery World (the app's online service client
 ### Folder Icons
 
 Icons used for SD card folders are also a variant of the KWZ format, which only use the KMC and KMI sections. 
-
-### RSA Signature
-
-The final 256 bytes of a KWZ file should consist of an SHA-256 RSA-2048 signature over the rest of the file.
-
-The DER format private key for signing a KWZ file can be found as plaintext in memory or in the decompressed .code of the app. It will begin with the bytes `30 82 04` and end with the bytes `E4 07 50`, resulting in a total of 1,192 bytes overall. Its SHA-256 checksum should match `E6892FF794E8A768C9ECC76152C4E72823514366B3A206298F5CB603D5EB797A`.
