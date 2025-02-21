@@ -24,7 +24,7 @@ Offsets are relative to the end of the section header.
 | 0x0    | uint32 | CRC32 checksum |
 | 0x4    | uint32 | Creation timestamp |
 | 0x8    | uint32 | Last edit timestamp |
-| 0xC    | uint32 | Unsure, possibly some kind of edit counter |
+| 0xC    | uint32 | Flipnote Studio 3D app version |
 | 0x10   | byte[10] | Root author ID | 
 | 0x1A   | byte[10] | Parent author ID | 
 | 0x24   | byte[10] | Current author ID | 
