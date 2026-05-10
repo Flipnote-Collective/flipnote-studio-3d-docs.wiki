@@ -584,6 +584,7 @@ The Nintendo DSi Library was a section of Flipnote Studio 3D's online services w
 - Sometimes audio track data sounds extremely distorted, even when the Flipnote is played on a 3DS. This is because of a bug in Nintendo's conversion process that requires us to use a different initial step index for decoding those audio tracks. The initial step index values `0` or `40` are by far the most common, however any value between `0` and `40` may be correct in order to produce audio tracks with the least distortion.
 - Filenames stored in the KFH section may be a packed PPM filename instead of a valid KWZ one. This only happens in about 1/3 of the notes seen.
 - The first byte of the FSIDs stored in the KFH section will always be either `00`, `10`, `12` or `14` and the last byte will always be `00` (never displayed). The rest of the ID is the PPM FSID stored in reverse byte order. e.g the PPM FSID `13209B805109B9B8` would become something like `00B8B90951809B201300`.
+- The encoded audio has a sample rate of 163**8**4 Hz instead of the native KWZ 163**6**4 Hz, precisely 2 times PPM's 8192 Hz. This 20 Hz difference doesn't practically matter with such short audio streams, but alignment will be slightly off if 16364 Hz is used instead.
 
 ### Comments
 
